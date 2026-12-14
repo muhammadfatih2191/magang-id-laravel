@@ -1,0 +1,17 @@
+{
+    "nav_home": "Home",
+    "nav_jobs": "Find Internships",
+    "nav_companies": "Companies",
+    "nav_student": "Student",
+    "nav_company_panel": "Company Panel",
+    "nav_admin": "Admin",
+    "btn_login": "Sign In",
+    "btn_register": "Register Free",
+    "hero_badge": "#1 Integrated Internship Platform for Students",
+    "hero_title": "Build Your Dream Career with the Best Internship Experience in the Digital Era",
+    "hero_subtitle": "Discover thousands of certified and paid internship opportunities from tech startups to multinational companies ready to mentor your first career steps.",
+    "search_placeholder": "Search position (e.g., Laravel, UI/UX, Marketing)...",
+    "btn_search": "Find Internship",
+    "footer_rights": "All Rights Reserved.",
+    "back_to_top": "Back to Top"
+}

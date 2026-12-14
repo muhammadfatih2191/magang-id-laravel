@@ -1,0 +1,17 @@
+{
+    "nav_home": "Beranda",
+    "nav_jobs": "Cari Lowongan",
+    "nav_companies": "Perusahaan",
+    "nav_student": "Mahasiswa",
+    "nav_company_panel": "Perusahaan Panel",
+    "nav_admin": "Admin",
+    "btn_login": "Masuk",
+    "btn_register": "Daftar Gratis",
+    "hero_badge": "Platform Magang Terintegrasi #1 untuk Mahasiswa Indonesia",
+    "hero_title": "Wujudkan Karier Impianmu dengan Pengalaman Magang Terbaik di Era Digital",
+    "hero_subtitle": "Temukan ribuan peluang magang bersertifikat dan berbayar dari startup teknologi, BUMN, hingga perusahaan multinasional yang siap membimbing langkah awal kariermu.",
+    "search_placeholder": "Cari posisi (misal: Laravel, UI/UX, Marketing)...",
+    "btn_search": "Cari Magang",
+    "footer_rights": "Hak Cipta Dilindungi Undang-Undang.",
+    "back_to_top": "Kembali ke Atas"
+}

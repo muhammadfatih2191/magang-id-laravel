@@ -4,6 +4,15 @@ use App\Http\Controllers\MagangController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MagangController::class, 'index'])->name('home');
+
+// Ganti Bahasa (ID, EN, MS, AR)
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['id', 'en', 'ms', 'ar'])) {
+        session(['locale' => $locale]);
+    }
+    return back();
+})->name('language.switch');
+
 Route::get('/switch-role/{role}', [MagangController::class, 'switchRole'])->name('role.switch');
 
 // Aksi Mahasiswa

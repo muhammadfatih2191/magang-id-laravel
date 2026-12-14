@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Magang.id — Portal Pencarian Magang & Talenta Digital Indonesia</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Cairo (untuk Bahasa Arab) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,8 +21,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -81,22 +81,22 @@
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 bg-brand-primary/30 border border-brand-sky/40 text-brand-pale px-2.5 py-0.5 rounded-full font-medium">
                     <span class="w-2 h-2 rounded-full bg-brand-sky animate-pulse"></span>
-                    Laravel 11/12 + MySQL Aktif
+                    Magang.id Live
                 </span>
                 <span class="hidden sm:inline text-brand-pale/80">
                     Akun aktif: <strong>{{ Auth::user()->name ?? 'Aulia Zahra (Demo)' }}</strong>
                 </span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="navigateTo('home')" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">Publik (Beranda)</button>
+                <button onclick="navigateTo('home')" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">{{ __('nav_home') }}</button>
                 <a href="{{ route('role.switch', 'candidate') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-user-graduate mr-1 text-brand-soft"></i>Dashboard Mahasiswa
+                    <i class="fa-solid fa-user-graduate mx-1 text-brand-soft"></i>{{ __('nav_student') }}
                 </a>
                 <a href="{{ route('role.switch', 'company') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-building mr-1 text-brand-soft"></i>Dashboard Perusahaan
+                    <i class="fa-solid fa-building mx-1 text-brand-soft"></i>{{ __('nav_company_panel') }}
                 </a>
                 <a href="{{ route('role.switch', 'admin') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-shield-halved mr-1 text-brand-soft"></i>Panel Admin
+                    <i class="fa-solid fa-shield-halved mx-1 text-brand-soft"></i>{{ __('nav_admin') }}
                 </a>
             </div>
         </div>
@@ -117,12 +117,12 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-1">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">Beranda</button>
-                    <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">Cari Lowongan</button>
-                    <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">Perusahaan</button>
-                    <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">Mahasiswa</button>
-                    <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">Perusahaan Panel</button>
-                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">Admin</button>
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">{{ __('nav_home') }}</button>
+                    <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_jobs') }}</button>
+                    <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_companies') }}</button>
+                    <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_student') }}</button>
+                    <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_company_panel') }}</button>
+                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_admin') }}</button>
                 </nav>
 
                 <div class="hidden sm:flex items-center gap-3">
@@ -130,15 +130,15 @@
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 transition">
-                                Keluar ({{ Auth::user()->name }})
+                                {{ __('btn_logout') }} ({{ Auth::user()->name }})
                             </button>
                         </form>
                     @else
-                        <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
-                            Masuk
+                        <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
+                            {{ __('btn_login') }}
                         </button>
                         <a href="{{ route('register') }}" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-azure shadow-blue-glow transition flex items-center gap-2">
-                            <span>Daftar Gratis</span>
+                            <span>{{ __('btn_register') }}</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     @endauth
@@ -151,12 +151,12 @@
         </div>
 
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand-pale px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
-            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy hover:bg-brand-ice">Beranda</button>
-            <button onclick="navigateTo('jobs'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">Cari Lowongan</button>
-            <button onclick="navigateTo('companies'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">Perusahaan Mitra</button>
-            <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">Dashboard Mahasiswa</button>
-            <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">Dashboard Perusahaan</button>
-            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">Panel Admin</button>
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy hover:bg-brand-ice">{{ __('nav_home') }}</button>
+            <button onclick="navigateTo('jobs'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_jobs') }}</button>
+            <button onclick="navigateTo('companies'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_companies') }}</button>
+            <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_student') }}</button>
+            <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_company_panel') }}</button>
+            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_admin') }}</button>
         </div>
     </header>
 
@@ -176,29 +176,29 @@
                     <div class="max-w-3xl">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-brand-soft/40 text-brand-pale text-xs sm:text-sm font-medium mb-6">
                             <span class="w-2 h-2 rounded-full bg-brand-sky"></span>
-                            Platform Magang Terintegrasi #1 untuk Mahasiswa Indonesia
+                            {{ __('hero_badge') }}
                         </div>
-                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-white leading-[1.15] tracking-tight mb-5">
-                            Wujudkan Karier Impianmu dengan Pengalaman Magang Terbaik di Era Digital
+                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-white leading-[1.2] tracking-tight mb-5">
+                            {{ __('hero_title') }}
                         </h1>
                         <p class="text-brand-pale/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-                            Temukan ribuan peluang magang bersertifikat dan berbayar dari startup teknologi, BUMN, hingga perusahaan multinasional yang siap membimbing langkah awal kariermu.
+                            {{ __('hero_subtitle') }}
                         </p>
 
                         <div class="bg-white p-2 sm:p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-2xl border border-brand-soft/40">
                             <div class="flex-grow flex items-center px-3.5 py-2.5 bg-brand-frost rounded-xl border border-transparent focus-within:border-brand-sky transition">
-                                <i class="fa-solid fa-magnifying-glass text-brand-primary mr-3"></i>
-                                <input id="hero-search-input" type="text" placeholder="Cari posisi (misal: Laravel, UI/UX, Marketing)..." 
+                                <i class="fa-solid fa-magnifying-glass text-brand-primary mx-2"></i>
+                                <input id="hero-search-input" type="text" placeholder="{{ __('search_placeholder') }}" 
                                        class="w-full bg-transparent text-sm text-brand-navy placeholder-slate-400 focus:outline-none">
                             </div>
                             <button onclick="searchFromHero()" class="px-7 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <span>Cari Magang</span>
+                                <span>{{ __('btn_search') }}</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
                         </div>
 
                         <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-brand-pale">
-                            <span class="opacity-75">Populer:</span>
+                            <span class="opacity-75">{{ __('popular_label') }}</span>
                             <button onclick="quickFilterTag('Laravel')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Laravel Developer</button>
                             <button onclick="quickFilterTag('UI/UX')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">UI/UX Designer</button>
                             <button onclick="quickFilterTag('Data')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Data Analyst</button>
@@ -212,19 +212,19 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                         <div class="lg:col-span-6 space-y-5">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider">Mengapa Magang.id?</span>
-                            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">Jembatan Ekosistem Kampus Menuju Dunia Industri Modern</h2>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider">{{ __('why_badge') }}</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">{{ __('why_title') }}</h2>
                             <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                                Kami memastikan setiap lowongan magang telah melalui proses kurasi ketat. Dapatkan bimbingan langsung dari mentor industri, konversi SKS kampus yang transparan, serta uang saku yang kompetitif.
+                                {{ __('why_desc') }}
                             </p>
                             <ul class="space-y-3 pt-1">
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>100% Perusahaan Mitra Terverifikasi Legalitasnya</li>
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>Pelacakan Status Lamaran Real-Time</li>
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>Sertifikat Penyelesaian & Surat Keterangan Magang Resmi</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_1') }}</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_2') }}</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_3') }}</li>
                             </ul>
                             <div class="pt-3">
                                 <button onclick="navigateTo('jobs')" class="px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition inline-flex items-center gap-2">
-                                    <span>Eksplorasi Lowongan</span>
+                                    <span>{{ __('btn_explore') }}</span>
                                     <i class="fa-solid fa-compass"></i>
                                 </button>
                             </div>
@@ -243,8 +243,8 @@
             <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-12">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale mb-3">Program Unggulan</span>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy">Kategori Magang Paling Diminati</h2>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale mb-3">{{ __('cat_badge') }}</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ __('cat_title') }}</h2>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -257,7 +257,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Fullstack & Backend Developer</h3>
                                 <p class="text-slate-600 text-sm mb-6">Bangun aplikasi web berskala industri menggunakan Laravel, React, dan cloud modern.</p>
                             </div>
-                            <button onclick="quickFilterCategory('IT & Software')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">Lamar Sekarang</button>
+                            <button onclick="quickFilterCategory('IT & Software')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
                         </div>
 
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
@@ -269,7 +269,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Product Designer & Researcher</h3>
                                 <p class="text-slate-600 text-sm mb-6">Rancang pengalaman pengguna yang intuitif mulai dari wireframing hingga design system di Figma.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">Lamar Sekarang</button>
+                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
                         </div>
 
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
@@ -281,7 +281,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Data Analyst & BI Intern</h3>
                                 <p class="text-slate-600 text-sm mb-6">Olah data transaksi dan bangun dashboard insight bisnis untuk mendukung keputusan strategis.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Data & AI')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">Lamar Sekarang</button>
+                            <button onclick="quickFilterCategory('Data & AI')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
                         </div>
                     </div>
                 </div>
@@ -292,15 +292,15 @@
         <section id="page-jobs" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-8">
-                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Eksplorasi Lowongan Magang</h1>
-                    <p class="text-slate-600 text-sm mt-1">Gunakan filter interaktif untuk menemukan posisi yang sesuai dengan keahlianmu.</p>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">{{ __('jobs_title') }}</h1>
+                    <p class="text-slate-600 text-sm mt-1">{{ __('jobs_subtitle') }}</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <aside class="lg:col-span-4 xl:col-span-3">
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale sticky top-24 space-y-5">
                             <div class="flex items-center justify-between border-b border-brand-pale pb-3">
-                                <h2 class="font-display font-bold text-base text-brand-navy"><i class="fa-solid fa-sliders text-brand-primary mr-1"></i> Filter Pencarian</h2>
+                                <h2 class="font-display font-bold text-base text-brand-navy"><i class="fa-solid fa-sliders text-brand-primary mx-1"></i> {{ __('filter_title') }}</h2>
                                 <button onclick="resetJobFilters()" class="text-xs font-semibold text-brand-primary hover:underline">Reset</button>
                             </div>
 
@@ -378,15 +378,15 @@
                                                     </span>
                                                 </div>
                                                 <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-                                                    {{ $job->company->name }} <i class="fa-solid fa-circle-check text-brand-primary text-xs ml-1"></i>
+                                                    {{ $job->company->name }} <i class="fa-solid fa-circle-check text-brand-primary text-xs mx-1"></i>
                                                 </p>
                                             </div>
                                         </div>
 
                                         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
-                                            <span><i class="fa-solid fa-location-dot text-brand-primary mr-1.5"></i>{{ $job->city }} ({{ $job->work_type }})</span>
-                                            <span><i class="fa-solid fa-wallet text-brand-azure mr-1.5"></i>{{ $job->allowance }}</span>
-                                            <span><i class="fa-regular fa-clock text-brand-sky mr-1.5"></i>Durasi: {{ $job->duration }}</span>
+                                            <span><i class="fa-solid fa-location-dot text-brand-primary mx-1"></i>{{ $job->city }} ({{ $job->work_type }})</span>
+                                            <span><i class="fa-solid fa-wallet text-brand-azure mx-1"></i>{{ $job->allowance }}</span>
+                                            <span><i class="fa-regular fa-clock text-brand-sky mx-1"></i>Durasi: {{ $job->duration }}</span>
                                         </div>
 
                                         <div class="flex flex-wrap gap-1.5 pt-1">
@@ -403,10 +403,10 @@
                                                 <i class="{{ $isSaved ? 'fa-solid' : 'fa-regular' }} fa-bookmark"></i>
                                             </button>
                                         </form>
-                                        <div class="text-right">
+                                        <div class="text-end">
                                             <p class="text-[11px] text-slate-400 mb-2">Tenggat: {{ $job->deadline }}</p>
                                             <button onclick="openJobDetailModal({{ $job->id }})" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
-                                                Detail & Lamar
+                                                {{ __('btn_detail_apply') }}
                                             </button>
                                         </div>
                                     </div>
@@ -435,7 +435,7 @@
                                         {{ strtoupper(substr($comp->name, 0, 2)) }}
                                     </div>
                                     <span class="px-2.5 py-1 rounded-full bg-brand-ice text-brand-primary text-xs font-semibold">
-                                        <i class="fa-solid fa-circle-check mr-1"></i>Terverifikasi
+                                        <i class="fa-solid fa-circle-check mx-1"></i>Terverifikasi
                                     </span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-brand-navy">{{ $comp->name }}</h3>
@@ -444,7 +444,7 @@
                             </div>
                             <div class="pt-5 mt-5 border-t border-brand-pale flex items-center justify-between">
                                 <span class="text-xs font-bold text-brand-navy">{{ $comp->internships_count }} Lowongan Aktif</span>
-                                <button onclick="navigateTo('jobs')" class="text-xs font-semibold text-brand-primary hover:underline">Lihat Posisi <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                                <button onclick="navigateTo('jobs')" class="text-xs font-semibold text-brand-primary hover:underline">Lihat Posisi <i class="fa-solid fa-arrow-right mx-1"></i></button>
                             </div>
                         </div>
                     @endforeach
@@ -471,11 +471,10 @@
                         </div>
                     </div>
                     <button onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
-                        <i class="fa-solid fa-plus mr-1.5"></i> Cari Lowongan Baru
+                        <i class="fa-solid fa-plus mx-1"></i> {{ __('nav_jobs') }}
                     </button>
                 </div>
 
-                <!-- Statistik -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                         <p class="text-xs text-slate-500 font-medium">Total Lamaran Terkirim</p>
@@ -495,17 +494,15 @@
                     </div>
                 </div>
 
-                <!-- Tab Navigasi -->
                 <div class="flex flex-wrap gap-2 mb-6 border-b border-brand-pale pb-3">
                     <button onclick="switchCandidateTab('applications')" id="tab-btn-applications" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-primary text-white transition">Status Lamaran Saya</button>
                     <button onclick="switchCandidateTab('saved')" id="tab-btn-saved" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Lowongan Tersimpan</button>
                     <button onclick="switchCandidateTab('profile')" id="tab-btn-profile" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Edit Profil & CV</button>
                 </div>
 
-                <!-- Tab 1: Tabel Lamaran -->
                 <div id="cand-tab-applications" class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
+                        <table class="w-full text-start border-collapse">
                             <thead>
                                 <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
                                     <th class="py-4 px-6 font-bold">Posisi & Perusahaan</th>
@@ -535,7 +532,6 @@
                     </div>
                 </div>
 
-                <!-- Tab 2: Lowongan Tersimpan -->
                 <div id="cand-tab-saved" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
                     @forelse($internships->whereIn('id', $savedJobIds) as $saved)
                         <div class="bg-white p-5 rounded-2xl border border-brand-pale flex items-center justify-between gap-4">
@@ -550,7 +546,6 @@
                     @endforelse
                 </div>
 
-                <!-- Tab 3: Edit Profil & Upload CV -->
                 <div id="cand-tab-profile" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale">
                     <h2 class="font-display font-bold text-lg text-brand-navy mb-6">Lengkapi Profil Akademik & CV</h2>
                     <form method="POST" action="{{ route('candidate.profile.update') }}" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -586,7 +581,7 @@
                             <input name="cv_file" type="file" accept=".pdf" class="w-full px-3 py-2 rounded-xl bg-brand-frost border border-brand-pale text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-primary file:text-white file:font-semibold">
                             @if($candidateProfile?->cv_path)
                                 <a href="{{ asset('storage/' . $candidateProfile->cv_path) }}" target="_blank" class="inline-block mt-1.5 text-xs text-brand-primary font-semibold hover:underline">
-                                    <i class="fa-solid fa-file-pdf mr-1"></i>Lihat CV Tersimpan
+                                    <i class="fa-solid fa-file-pdf mx-1"></i>Lihat CV Tersimpan
                                 </a>
                             @endif
                         </div>
@@ -607,7 +602,7 @@
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Dashboard Rekruter</h1>
-                            <span class="px-2.5 py-0.5 rounded-full bg-brand-primary text-white text-xs font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Terverifikasi</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-brand-primary text-white text-xs font-semibold"><i class="fa-solid fa-circle-check mx-1"></i>Terverifikasi</span>
                         </div>
                         <p class="text-slate-600 text-sm mt-1">{{ $myCompany->name ?? 'Perusahaan Mitra' }} • Kelola lowongan & seleksi kandidat magang.</p>
                     </div>
@@ -617,7 +612,6 @@
                     </button>
                 </div>
 
-                <!-- Statistik Perusahaan -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
                     <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
                         <div>
@@ -642,13 +636,12 @@
                     </div>
                 </div>
 
-                <!-- Tabel Pelamar Masuk -->
                 <div class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
                     <div class="p-6 border-b border-brand-pale">
                         <h2 class="font-display font-bold text-lg text-brand-navy">Manajemen Pelamar Masuk</h2>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
+                        <table class="w-full text-start border-collapse">
                             <thead>
                                 <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
                                     <th class="py-4 px-6 font-bold">Nama Kandidat & Kampus</th>
@@ -667,10 +660,10 @@
                                         </td>
                                         <td class="py-4 px-6 text-xs font-semibold text-brand-darkBlue">{{ $candApp->internship->title }}</td>
                                         <td class="py-4 px-6">
-                                            <span class="text-xs font-bold text-brand-navy mr-2">IPK {{ $candApp->user->candidateProfile->gpa ?? '-' }}</span>
+                                            <span class="text-xs font-bold text-brand-navy mx-2">IPK {{ $candApp->user->candidateProfile->gpa ?? '-' }}</span>
                                             @if($candApp->user->candidateProfile?->cv_path)
                                                 <a href="{{ asset('storage/' . $candApp->user->candidateProfile->cv_path) }}" target="_blank" class="text-xs text-brand-primary hover:underline">
-                                                    <i class="fa-solid fa-file-arrow-down mr-1"></i>CV PDF
+                                                    <i class="fa-solid fa-file-arrow-down mx-1"></i>CV PDF
                                                 </a>
                                             @endif
                                         </td>
@@ -762,12 +755,34 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-brand-navy text-white pt-14 pb-8 border-t border-brand-darkBlue">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-pale/70">
-            <p>&copy; 2026 Magang.id — Ditenagai oleh Laravel & Tailwind CSS.</p>
-            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-brand-primary text-white transition">
-                Kembali ke Atas <i class="fa-solid fa-arrow-up ml-1"></i>
+    <!-- FOOTER DENGAN PEMILIH BAHASA DI PALING BAWAH -->
+    <footer class="bg-brand-navy text-white pt-10 pb-8 border-t border-brand-darkBlue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-brand-pale/80">
+            <p>&copy; 2026 Magang.id — {{ __('footer_rights') }}</p>
+
+            <!-- Tombol Ganti Bahasa (ID / EN / MS / AR) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 bg-brand-darkBlue/80 p-1.5 rounded-2xl border border-white/10">
+                <span class="px-2 text-brand-soft font-medium"><i class="fa-solid fa-globe mx-1"></i>Bahasa:</span>
+                <a href="{{ route('language.switch', 'id') }}"
+                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'id' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                    🇮🇩 Indonesia
+                </a>
+                <a href="{{ route('language.switch', 'en') }}"
+                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'en' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                    🇬🇧 English
+                </a>
+                <a href="{{ route('language.switch', 'ms') }}"
+                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ms' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                    🇲🇾 Melayu
+                </a>
+                <a href="{{ route('language.switch', 'ar') }}"
+                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ar' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                    🇸🇦 العربية
+                </a>
+            </div>
+
+            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition">
+                {{ __('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1"></i>
             </button>
         </div>
     </footer>
@@ -789,7 +804,7 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <h2 class="font-display font-bold text-xl text-brand-navy mb-1">Posting Lowongan Magang Baru</h2>
-            <p class="text-xs text-slate-500 mb-5">Data akan langsung tersimpan ke database MySQL.</p>
+            <p class="text-xs text-slate-500 mb-5">Data akan langsung tersimpan ke database.</p>
             
             <form method="POST" action="{{ route('company.internships.store') }}" class="space-y-4">
                 @csrf
@@ -848,20 +863,20 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="text-center mb-6">
-                <h2 class="font-display font-bold text-xl text-brand-navy">Masuk ke Magang.id</h2>
-                <p class="text-xs text-slate-500 mt-1">Pilih akun demo atau gunakan form login Breeze</p>
+                <h2 class="font-display font-bold text-xl text-brand-navy">{{ __('btn_login') }} — Magang.id</h2>
+                <p class="text-xs text-slate-500 mt-1">Pilih akun demo atau gunakan form login</p>
             </div>
             <div class="space-y-3">
                 <a href="{{ route('role.switch', 'candidate') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-primary bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mr-2"></i>Login Mahasiswa</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>{{ __('nav_student') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-primary"></i>
                 </a>
                 <a href="{{ route('role.switch', 'company') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-azure bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mr-2"></i>Login Perusahaan</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>{{ __('nav_company_panel') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-azure"></i>
                 </a>
                 <a href="{{ route('role.switch', 'admin') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-navy bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mr-2"></i>Login Admin</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>{{ __('nav_admin') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-navy"></i>
                 </a>
                 <div class="pt-2 text-center">

@@ -1,0 +1,17 @@
+{
+    "nav_home": "Laman Utama",
+    "nav_jobs": "Cari Latihan Industri",
+    "nav_companies": "Syarikat",
+    "nav_student": "Pelajar",
+    "nav_company_panel": "Panel Syarikat",
+    "nav_admin": "Admin",
+    "btn_login": "Log Masuk",
+    "btn_register": "Daftar Percuma",
+    "hero_badge": "Platform Latihan Industri Bersepadu #1 untuk Pelajar",
+    "hero_title": "Realisasikan Kerjaya Impian Anda dengan Pengalaman Latihan Industri Terbaik",
+    "hero_subtitle": "Temui ribuan peluang latihan industri bertauliah dan berbayar daripada syarikat pemula teknologi hingga syarikat multinasional.",
+    "search_placeholder": "Cari jawatan (cth: Laravel, UI/UX, Pemasaran)...",
+    "btn_search": "Cari Latihan",
+    "footer_rights": "Hak Cipta Terpelihara.",
+    "back_to_top": "Kembali ke Atas"
+}
