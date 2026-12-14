@@ -65,7 +65,7 @@
             background: linear-gradient(180deg, #F3FCFF 0%, #E8FAFF 100%);
         }
 
-        /* 1. Animasi Transisi Halaman & Staggered Cards */
+        /* Animasi Transisi Halaman & Staggered Cards */
         .page-section {
             animation: fadeInPage 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -81,7 +81,7 @@
             animation: staggerReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        /* 2. Animasi Floating Badges di Hero & Gambar */
+        /* Animasi Floating Badges */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
@@ -97,7 +97,7 @@
             animation: floatDelayed 5.2s ease-in-out 1s infinite;
         }
 
-        /* 3. Efek Shimmer / Kilauan Cahaya pada Tombol Utama */
+        /* Efek Shimmer / Kilauan Cahaya pada Tombol Utama */
         .btn-shimmer {
             position: relative;
             overflow: hidden;
@@ -117,7 +117,7 @@
             left: 140%;
         }
 
-        /* 4. Interactive Card Hover Lift */
+        /* Interactive Card Hover Lift */
         .card-hover {
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
@@ -237,6 +237,7 @@
 
         <!-- HALAMAN 1: BERANDA -->
         <section id="page-home" class="page-section">
+            <!-- HERO SECTION -->
             <div class="relative overflow-hidden bg-brand-navy">
                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80" 
                      onerror="this.src='https://placehold.co/1920x800/062857/8FD3FF?text=Kolaborasi+Tim+Digital'"
@@ -423,6 +424,230 @@
                     </div>
                 </div>
             </div>
+
+            <!-- GAMBAR 1: ALUR PENDAFTARAN (6 LANGKAH MUDAH MEMULAI MAGANG IMPIANMU) -->
+            <div class="py-16 md:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-10" data-aos="fade-up">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">ALUR PENDAFTARAN</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">6 Langkah Mudah Memulai Magang Impianmu</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Langkah 1 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="0">
+                            <span class="w-9 h-9 rounded-full bg-brand-navy text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">1</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Buat Profil & CV</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Lengkapi data akademik, keahlian, tautan portofolio, dan unggah CV terbaru dalam format PDF.</p>
+                        </div>
+
+                        <!-- Langkah 2 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="60">
+                            <span class="w-9 h-9 rounded-full bg-brand-darkBlue text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">2</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Cari Lowongan</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Gunakan filter kategori, lokasi, sistem kerja (WFH/WFO), dan uang saku sesuai kebutuhanmu.</p>
+                        </div>
+
+                        <!-- Langkah 3 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="120">
+                            <span class="w-9 h-9 rounded-full bg-brand-primary text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">3</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Kirim Lamaran</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Ajukan lamaran hanya dengan satu klik dan sertakan surat pengantar singkat untuk HRD.</p>
+                        </div>
+
+                        <!-- Langkah 4 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="180">
+                            <span class="w-9 h-9 rounded-full bg-brand-azure text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">4</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Seleksi & Interview</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Pantau progres lamaran secara real-time saat profilmu direview hingga undangan wawancara.</p>
+                        </div>
+
+                        <!-- Langkah 5 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="240">
+                            <span class="w-9 h-9 rounded-full bg-brand-sky text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">5</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Terima Offering</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Dapatkan surat penerimaan resmi (LoA) untuk kebutuhan administrasi kampus dan mulai magang.</p>
+                        </div>
+
+                        <!-- Langkah 6 -->
+                        <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="300">
+                            <span class="w-9 h-9 rounded-full bg-brand-primary text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">6</span>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Mulai Berkarier</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Selesaikan proyek nyata bersama mentor dan raih peluang direkrut sebagai karyawan tetap.</p>
+                        </div>
+
+                        <!-- Kartu Sorotan Biru (3-6 Bln, 20 SKS, 24 Jam) -->
+                        <div class="sm:col-span-2 grid grid-cols-3 gap-3 sm:gap-4" data-aos="zoom-in" data-aos-delay="350">
+                            <div class="card-hover rounded-2xl bg-brand-navy text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-card">
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">3–6 Bln</span>
+                                <span class="text-[11px] text-brand-pale mt-1">Durasi Fleksibel</span>
+                            </div>
+                            <div class="card-hover rounded-2xl bg-brand-primary text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-blue-glow">
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">20 SKS</span>
+                                <span class="text-[11px] text-brand-pale mt-1">Dukungan Konversi</span>
+                            </div>
+                            <div class="card-hover rounded-2xl bg-brand-azure text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-card">
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">24 Jam</span>
+                                <span class="text-[11px] text-brand-pale mt-1">Respon Cepat HRD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAMBAR 2: KEMITRAAN INDUSTRI -->
+            <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                        <div class="lg:col-span-6" data-aos="fade-right">
+                            <div class="relative group">
+                                <div class="absolute -inset-3 rounded-3xl bg-brand-pale/60 rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" 
+                                     onerror="this.src='https://placehold.co/900x600/062857/8FD3FF?text=Kemitraan+Industri'"
+                                     alt="Diskusi Rekruter dan Kandidat" 
+                                     class="relative rounded-2xl w-full h-[330px] sm:h-[390px] object-cover shadow-soft border border-brand-pale">
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-5" data-aos="fade-left">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">KEMITRAAN INDUSTRI</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">Terhubung Langsung dengan Rekruter & Praktisi Terbaik</h2>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Magang.id bekerja sama langsung dengan divisi Human Capital perusahaan teknologi, perbankan digital, agensi kreatif, hingga instansi riset. Proses seleksi dilakukan secara transparan tanpa perantara.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                    <div class="w-9 h-9 rounded-xl bg-brand-ice text-brand-primary flex items-center justify-center text-sm mb-3">
+                                        <i class="fa-solid fa-comments"></i>
+                                    </div>
+                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">Feedback Konstruktif</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">Catatan langsung dari rekruter pada setiap tahap evaluasi lamaran.</p>
+                                </div>
+                                <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                    <div class="w-9 h-9 rounded-xl bg-brand-ice text-brand-azure flex items-center justify-center text-sm mb-3">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">Jalur Fast-Track</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">Kandidat berprestasi berkesempatan mendapat tawaran kerja penuh waktu.</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <button onclick="navigateTo('companies')" class="btn-shimmer px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-card transition inline-flex items-center gap-2 group">
+                                    <span>Lihat Daftar Perusahaan Mitra</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAMBAR 3: CERITA SUKSES (ALUMNI MAGANG & MENTOR INDUSTRI) -->
+            <div class="py-16 md:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">CERITA SUKSES</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">Alumni Magang & Mentor Industri</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-3">Dengarkan pengalaman mahasiswa yang berhasil memulai karier profesional mereka melalui Magang.id.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Testimoni 1 -->
+                        <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
+                            <div>
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Andi Pratama" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
+                                <h3 class="font-display font-bold text-lg text-brand-navy">Andi Pratama</h3>
+                                <p class="text-xs font-semibold text-brand-primary mt-0.5">Backend Engineer Intern @ Tokopedia</p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
+                                    "Lewat Magang.id, saya mendapat kesempatan magang di semester 6 dan langsung direkrut menjadi Junior Engineer setelah lulus."
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-center gap-2.5 mt-6">
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 2 -->
+                        <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="120">
+                            <div>
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Nadia Maharani" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
+                                <h3 class="font-display font-bold text-lg text-brand-navy">Nadia Maharani</h3>
+                                <p class="text-xs font-semibold text-brand-primary mt-0.5">UI/UX Designer Intern @ Traveloka</p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
+                                    "Fitur pelacakan status lamaran sangat membantu. Saya tidak perlu menebak-nebak apakah CV sudah dibaca HRD atau belum."
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-center gap-2.5 mt-6">
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-solid fa-globe"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Testimoni 3 -->
+                        <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="240">
+                            <div>
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Rizky Kurniawan" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
+                                <h3 class="font-display font-bold text-lg text-brand-navy">Rizky Kurniawan</h3>
+                                <p class="text-xs font-semibold text-brand-primary mt-0.5">Tech Lead & Mentor @ GoTo Group</p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
+                                    "Kualitas kandidat dari Magang.id sangat siap belajar. Dashboard perusahaannya memudahkan tim kami menyaring talenta."
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-center gap-2.5 mt-6">
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAMBAR 4 (BAGIAN ATAS): KOMUNITAS TALENTA NASIONAL CTA -->
+            <div class="py-16 md:py-24 bg-brand-frost border-t border-brand-pale/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                        <!-- Kolase Foto 4x2 dengan Badge 45K+ Mahasiswa -->
+                        <div class="lg:col-span-5" data-aos="zoom-in">
+                            <div class="grid grid-cols-4 gap-3 max-w-md mx-auto">
+                                <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=250&q=80" alt="Talenta 1" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=250&q=80" alt="Talenta 2" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=250&q=80" alt="Talenta 3" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=250&q=80" alt="Talenta 4" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+
+                                <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=250&q=80" alt="Talenta 5" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                                <div class="w-full h-24 rounded-2xl blue-gradient-card text-white flex flex-col items-center justify-center text-center p-2 shadow-blue-glow animate-float">
+                                    <span class="font-display font-extrabold text-base sm:text-lg leading-none">45K+</span>
+                                    <span class="text-[10px] font-medium text-brand-pale mt-1">Mahasiswa</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=250&q=80" alt="Talenta 6" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=250&q=80" alt="Talenta 7" class="w-full h-24 rounded-2xl object-cover shadow-sm">
+                            </div>
+                        </div>
+
+                        <!-- Ajakan Bergabung -->
+                        <div class="lg:col-span-7 space-y-5" data-aos="fade-left">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">KOMUNITAS TALENTA NASIONAL</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">
+                                Siap Memulai Perjalanan Karier Profesionalmu Hari Ini?
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                                Bergabunglah bersama lebih dari 45.000 mahasiswa dari 300+ perguruan tinggi di seluruh Indonesia, atau daftarkan perusahaan Anda untuk menemukan kandidat magang terbaik.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <a href="{{ route('register') }}" class="btn-shimmer px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
+                                    Daftar Sebagai Mahasiswa
+                                </a>
+                                <a href="{{ route('register') }}" class="px-6 py-3.5 rounded-xl bg-white hover:bg-brand-ice text-brand-navy font-semibold text-sm border border-brand-pale shadow-sm transition">
+                                    Rekrut Talenta Magang
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- HALAMAN 2: CARI LOWONGAN -->
@@ -450,6 +675,7 @@
                                 <label class="block text-xs font-semibold text-brand-navy mb-1.5">Lokasi / Kota</label>
                                 <select id="filter-city" onchange="applyJobFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
                                     <option value="">Semua Kota</option>
+                                    <option value="Banda Aceh">Banda Aceh</option>
                                     <option value="Jakarta">Jakarta</option>
                                     <option value="Bandung">Bandung</option>
                                     <option value="Yogyakarta">Yogyakarta</option>
@@ -912,35 +1138,103 @@
 
     </main>
 
-    <!-- FOOTER DENGAN PEMILIH BAHASA DI PALING BAWAH -->
-    <footer class="bg-brand-navy text-white pt-10 pb-8 border-t border-brand-darkBlue">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-brand-pale/80">
-            <p>&copy; 2026 Magang.id — {{ t('footer_rights') }}</p>
+    <!-- GAMBAR 4 (BAGIAN BAWAH): FOOTER LENGKAP DENGAN ALAMAT BANDA ACEH & PEMILIH BAHASA -->
+    <footer class="bg-brand-navy text-white pt-16 pb-10 border-t border-brand-darkBlue">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Kolom 1: Identitas & Alamat -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl blue-gradient-card flex items-center justify-center text-white shadow-blue-glow">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">Magang<span class="text-brand-sky">.id</span></span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-brand-pale/80 leading-relaxed max-w-sm">
+                        Platform penghubung talenta mahasiswa Indonesia dengan ribuan peluang magang terverifikasi di perusahaan digital, startup, dan korporasi nasional.
+                    </p>
+                    <ul class="space-y-2 text-xs text-brand-pale/90 pt-1">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-brand-sky"></i>
+                            <span>Jl. Lintas Sumatra, Banda Aceh</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-brand-sky"></i>
+                            <span>halo@magang.id • kemitraan@magang.id</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-brand-sky"></i>
+                            <span>(0651) 5088-9910</span>
+                        </li>
+                    </ul>
+                </div>
 
-            <!-- Tombol Ganti Bahasa (ID / EN / MS / AR) -->
-            <div class="flex flex-wrap items-center justify-center gap-2 bg-brand-darkBlue/80 p-1.5 rounded-2xl border border-white/10">
-                <span class="px-2 text-brand-soft font-medium"><i class="fa-solid fa-globe mx-1"></i>Bahasa:</span>
-                <a href="{{ route('language.switch', 'id') }}"
-                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'id' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
-                    🇮🇩 Indonesia
-                </a>
-                <a href="{{ route('language.switch', 'en') }}"
-                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'en' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
-                    🇬🇧 English
-                </a>
-                <a href="{{ route('language.switch', 'ms') }}"
-                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ms' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
-                    🇲🇾 Melayu
-                </a>
-                <a href="{{ route('language.switch', 'ar') }}"
-                   class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ar' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
-                    🇸🇦 العربية
-                </a>
+                <!-- Kolom 2: Navigasi Platform -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white">Navigasi Platform</h4>
+                    <ul class="space-y-2.5 text-xs text-brand-pale/80">
+                        <li><button onclick="navigateTo('home')" class="hover:text-brand-sky transition">Beranda Utama</button></li>
+                        <li><button onclick="navigateTo('jobs')" class="hover:text-brand-sky transition">Cari Lowongan Magang</button></li>
+                        <li><button onclick="navigateTo('companies')" class="hover:text-brand-sky transition">Perusahaan Mitra</button></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">Portal Mahasiswa</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">Portal Rekruter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Berlangganan Info Lowongan -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-white">Berlangganan Info Lowongan</h4>
+                    <p class="text-xs text-brand-pale/80 leading-relaxed">
+                        Dapatkan rekomendasi lowongan magang terbaru dan tips lolos interview HRD langsung di kotak masuk emailmu setiap minggu.
+                    </p>
+                    <form onsubmit="event.preventDefault(); showToast('Terima kasih! Email kamu telah terdaftar untuk info lowongan mingguan.'); this.reset();" class="flex gap-2 pt-1">
+                        <input type="email" required placeholder="Masukkan alamat email..." class="flex-grow px-4 py-2.5 rounded-xl bg-white text-brand-navy text-xs placeholder-slate-400 focus:outline-none">
+                        <button type="submit" class="btn-shimmer px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
+                            Subscribe
+                        </button>
+                    </form>
+                    <div class="flex items-center gap-2.5 pt-2">
+                        <a href="javascript:void(0)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-brand-primary text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="javascript:void(0)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-brand-primary text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="javascript:void(0)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-brand-primary text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="javascript:void(0)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-brand-primary text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
             </div>
 
-            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition group">
-                {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1 group-hover:-translate-y-0.5 transition-transform"></i>
-            </button>
+            <!-- Baris Paling Bawah: Hak Cipta, Tombol Ganti Bahasa (ID / EN / MS / AR), & Top -->
+            <div class="pt-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-brand-pale/80">
+                <p>&copy; 2026 Magang.id — {{ t('footer_rights') }}</p>
+
+                <!-- Tombol Ganti Bahasa (ID / EN / MS / AR) -->
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-brand-darkBlue/80 p-1.5 rounded-2xl border border-white/10">
+                    <span class="px-2 text-brand-soft font-medium"><i class="fa-solid fa-globe mx-1"></i>Bahasa:</span>
+                    <a href="{{ route('language.switch', 'id') }}"
+                       class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'id' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                        🇮🇩 Indonesia
+                    </a>
+                    <a href="{{ route('language.switch', 'en') }}"
+                       class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'en' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                        🇬🇧 English
+                    </a>
+                    <a href="{{ route('language.switch', 'ms') }}"
+                       class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ms' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                        🇲🇾 Melayu
+                    </a>
+                    <a href="{{ route('language.switch', 'ar') }}"
+                       class="px-3 py-1.5 rounded-xl font-semibold transition {{ app()->getLocale() === 'ar' ? 'bg-brand-primary text-white shadow-sm' : 'text-brand-pale hover:bg-white/10' }}">
+                        🇸🇦 العربية
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="javascript:void(0)" class="hover:text-white transition">Syarat & Ketentuan</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition">Kebijakan Privasi</a>
+                    <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition group">
+                        {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -990,7 +1284,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-brand-navy mb-1">Lokasi Kota</label>
-                        <input name="city" type="text" required value="Jakarta" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                        <input name="city" type="text" required value="Banda Aceh" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-brand-navy mb-1">Uang Saku / Bulan</label>
@@ -1039,7 +1333,6 @@
             target.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // Trigger ulang animasi staggered pada kartu saat tab dibuka
             target.querySelectorAll('.stagger-item').forEach((item, idx) => {
                 item.style.animation = 'none';
                 item.offsetHeight;
