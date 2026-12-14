@@ -65,7 +65,6 @@
             background: linear-gradient(180deg, #F3FCFF 0%, #E8FAFF 100%);
         }
 
-        /* Animasi Transisi Halaman & Staggered Cards */
         .page-section {
             animation: fadeInPage 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -81,7 +80,6 @@
             animation: staggerReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
-        /* Animasi Floating Badges */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
@@ -97,7 +95,6 @@
             animation: floatDelayed 5.2s ease-in-out 1s infinite;
         }
 
-        /* Efek Shimmer / Kilauan Cahaya pada Tombol Utama */
         .btn-shimmer {
             position: relative;
             overflow: hidden;
@@ -117,7 +114,6 @@
             left: 140%;
         }
 
-        /* Interactive Card Hover Lift */
         .card-hover {
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
@@ -147,12 +143,10 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-1">
-                    <!-- Menu Publik -->
                     <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">{{ t('nav_home') }}</button>
                     <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_jobs') }}</button>
                     <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_companies') }}</button>
 
-                    <!-- Menu Khusus Role Setelah Login Asli -->
                     @auth
                         @if(Auth::user()->role === 'candidate')
                             <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">
@@ -245,7 +239,6 @@
                      class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
                 <div class="absolute inset-0 hero-overlay"></div>
 
-                <!-- Dekorasi Cahaya Latar -->
                 <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-sky/20 blur-3xl"></div>
                 <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-primary/30 blur-3xl"></div>
 
@@ -291,8 +284,8 @@
                                         <i class="fa-solid fa-building-circle-check"></i>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-brand-pale">Mitra Terverifikasi</p>
-                                        <p class="font-display font-bold text-lg">100% Legal & Berbayar</p>
+                                        <p class="text-xs text-brand-pale">{{ t('hero_card1_sub') }}</p>
+                                        <p class="font-display font-bold text-lg">{{ t('hero_card1_title') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -303,8 +296,8 @@
                                         <i class="fa-solid fa-certificate"></i>
                                     </div>
                                     <div>
-                                        <p class="text-xs text-brand-pale">Konversi Akademik</p>
-                                        <p class="font-display font-bold text-lg">Sertifikat & SKS Resmi</p>
+                                        <p class="text-xs text-brand-pale">{{ t('hero_card2_sub') }}</p>
+                                        <p class="font-display font-bold text-lg">{{ t('hero_card2_title') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -321,25 +314,25 @@
                             <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-primary">
                                 <span class="counter-value" data-target="1250">0</span>+
                             </p>
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Lowongan Magang Aktif</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">{{ t('stat_jobs') }}</p>
                         </div>
                         <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="100">
                             <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">
                                 <span class="counter-value" data-target="340">0</span>+
                             </p>
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Perusahaan Mitra</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">{{ t('stat_companies') }}</p>
                         </div>
                         <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="200">
                             <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-azure">
                                 <span class="counter-value" data-target="8500">0</span>+
                             </p>
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Mahasiswa Diterima</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">{{ t('stat_students') }}</p>
                         </div>
                         <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="300">
                             <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600">
                                 <span class="counter-value" data-target="98">0</span>%
                             </p>
-                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Tingkat Kepuasan Kampus</p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">{{ t('stat_satisfaction') }}</p>
                         </div>
                     </div>
                 </div>
@@ -425,77 +418,70 @@
                 </div>
             </div>
 
-            <!-- GAMBAR 1: ALUR PENDAFTARAN (6 LANGKAH MUDAH MEMULAI MAGANG IMPIANMU) -->
+            <!-- ALUR PENDAFTARAN (6 LANGKAH MUDAH) -->
             <div class="py-16 md:py-24 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="mb-10" data-aos="fade-up">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">ALUR PENDAFTARAN</span>
-                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">6 Langkah Mudah Memulai Magang Impianmu</h2>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">{{ t('steps_badge') }}</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ t('steps_title') }}</h2>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                        <!-- Langkah 1 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="0">
                             <span class="w-9 h-9 rounded-full bg-brand-navy text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">1</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Buat Profil & CV</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Lengkapi data akademik, keahlian, tautan portofolio, dan unggah CV terbaru dalam format PDF.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step1_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step1_desc') }}</p>
                         </div>
 
-                        <!-- Langkah 2 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="60">
                             <span class="w-9 h-9 rounded-full bg-brand-darkBlue text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">2</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Cari Lowongan</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Gunakan filter kategori, lokasi, sistem kerja (WFH/WFO), dan uang saku sesuai kebutuhanmu.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step2_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step2_desc') }}</p>
                         </div>
 
-                        <!-- Langkah 3 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="120">
                             <span class="w-9 h-9 rounded-full bg-brand-primary text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">3</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Kirim Lamaran</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Ajukan lamaran hanya dengan satu klik dan sertakan surat pengantar singkat untuk HRD.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step3_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step3_desc') }}</p>
                         </div>
 
-                        <!-- Langkah 4 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="180">
                             <span class="w-9 h-9 rounded-full bg-brand-azure text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">4</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Seleksi & Interview</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Pantau progres lamaran secara real-time saat profilmu direview hingga undangan wawancara.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step4_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step4_desc') }}</p>
                         </div>
 
-                        <!-- Langkah 5 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="240">
                             <span class="w-9 h-9 rounded-full bg-brand-sky text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">5</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Terima Offering</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Dapatkan surat penerimaan resmi (LoA) untuk kebutuhan administrasi kampus dan mulai magang.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step5_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step5_desc') }}</p>
                         </div>
 
-                        <!-- Langkah 6 -->
                         <div class="card-hover bg-brand-frost/80 rounded-2xl p-6 border border-brand-pale/80" data-aos="fade-up" data-aos-delay="300">
                             <span class="w-9 h-9 rounded-full bg-brand-primary text-white font-display font-bold text-sm flex items-center justify-center mb-4 shadow-sm">6</span>
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">Mulai Berkarier</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">Selesaikan proyek nyata bersama mentor dan raih peluang direkrut sebagai karyawan tetap.</p>
+                            <h3 class="font-display font-bold text-base text-brand-navy mb-2">{{ t('step6_title') }}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">{{ t('step6_desc') }}</p>
                         </div>
 
-                        <!-- Kartu Sorotan Biru (3-6 Bln, 20 SKS, 24 Jam) -->
                         <div class="sm:col-span-2 grid grid-cols-3 gap-3 sm:gap-4" data-aos="zoom-in" data-aos-delay="350">
                             <div class="card-hover rounded-2xl bg-brand-navy text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-card">
-                                <span class="font-display font-extrabold text-xl sm:text-2xl">3–6 Bln</span>
-                                <span class="text-[11px] text-brand-pale mt-1">Durasi Fleksibel</span>
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">{{ t('hl_duration_val') }}</span>
+                                <span class="text-[11px] text-brand-pale mt-1">{{ t('hl_duration_lbl') }}</span>
                             </div>
                             <div class="card-hover rounded-2xl bg-brand-primary text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-blue-glow">
-                                <span class="font-display font-extrabold text-xl sm:text-2xl">20 SKS</span>
-                                <span class="text-[11px] text-brand-pale mt-1">Dukungan Konversi</span>
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">{{ t('hl_sks_val') }}</span>
+                                <span class="text-[11px] text-brand-pale mt-1">{{ t('hl_sks_lbl') }}</span>
                             </div>
                             <div class="card-hover rounded-2xl bg-brand-azure text-white p-4 sm:p-5 flex flex-col items-center justify-center text-center shadow-card">
-                                <span class="font-display font-extrabold text-xl sm:text-2xl">24 Jam</span>
-                                <span class="text-[11px] text-brand-pale mt-1">Respon Cepat HRD</span>
+                                <span class="font-display font-extrabold text-xl sm:text-2xl">{{ t('hl_fast_val') }}</span>
+                                <span class="text-[11px] text-brand-pale mt-1">{{ t('hl_fast_lbl') }}</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- GAMBAR 2: KEMITRAAN INDUSTRI -->
+            <!-- KEMITRAAN INDUSTRI -->
             <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60 overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -510,10 +496,10 @@
                         </div>
 
                         <div class="lg:col-span-6 space-y-5" data-aos="fade-left">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">KEMITRAAN INDUSTRI</span>
-                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">Terhubung Langsung dengan Rekruter & Praktisi Terbaik</h2>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">{{ t('partner_badge') }}</span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">{{ t('partner_title') }}</h2>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                                Magang.id bekerja sama langsung dengan divisi Human Capital perusahaan teknologi, perbankan digital, agensi kreatif, hingga instansi riset. Proses seleksi dilakukan secara transparan tanpa perantara.
+                                {{ t('partner_desc') }}
                             </p>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -521,21 +507,21 @@
                                     <div class="w-9 h-9 rounded-xl bg-brand-ice text-brand-primary flex items-center justify-center text-sm mb-3">
                                         <i class="fa-solid fa-comments"></i>
                                     </div>
-                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">Feedback Konstruktif</h4>
-                                    <p class="text-xs text-slate-500 leading-relaxed">Catatan langsung dari rekruter pada setiap tahap evaluasi lamaran.</p>
+                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">{{ t('partner_feat1_title') }}</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">{{ t('partner_feat1_desc') }}</p>
                                 </div>
                                 <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                                     <div class="w-9 h-9 rounded-xl bg-brand-ice text-brand-azure flex items-center justify-center text-sm mb-3">
                                         <i class="fa-solid fa-bolt"></i>
                                     </div>
-                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">Jalur Fast-Track</h4>
-                                    <p class="text-xs text-slate-500 leading-relaxed">Kandidat berprestasi berkesempatan mendapat tawaran kerja penuh waktu.</p>
+                                    <h4 class="font-display font-bold text-sm text-brand-navy mb-1">{{ t('partner_feat2_title') }}</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">{{ t('partner_feat2_desc') }}</p>
                                 </div>
                             </div>
 
                             <div class="pt-3">
                                 <button onclick="navigateTo('companies')" class="btn-shimmer px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-darkBlue text-white font-semibold text-sm shadow-card transition inline-flex items-center gap-2 group">
-                                    <span>Lihat Daftar Perusahaan Mitra</span>
+                                    <span>{{ t('partner_btn') }}</span>
                                     <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                                 </button>
                             </div>
@@ -544,25 +530,22 @@
                 </div>
             </div>
 
-            <!-- GAMBAR 3: CERITA SUKSES (ALUMNI MAGANG & MENTOR INDUSTRI) -->
+            <!-- CERITA SUKSES -->
             <div class="py-16 md:py-24 bg-white">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-14" data-aos="fade-up">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">CERITA SUKSES</span>
-                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">Alumni Magang & Mentor Industri</h2>
-                        <p class="text-slate-600 text-sm sm:text-base mt-3">Dengarkan pengalaman mahasiswa yang berhasil memulai karier profesional mereka melalui Magang.id.</p>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider mb-3">{{ t('testi_badge') }}</span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ t('testi_title') }}</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-3">{{ t('testi_subtitle') }}</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <!-- Testimoni 1 -->
                         <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="0">
                             <div>
                                 <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Andi Pratama" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
                                 <h3 class="font-display font-bold text-lg text-brand-navy">Andi Pratama</h3>
                                 <p class="text-xs font-semibold text-brand-primary mt-0.5">Backend Engineer Intern @ Tokopedia</p>
-                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
-                                    "Lewat Magang.id, saya mendapat kesempatan magang di semester 6 dan langsung direkrut menjadi Junior Engineer setelah lulus."
-                                </p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">{{ t('testi1_quote') }}</p>
                             </div>
                             <div class="flex items-center justify-center gap-2.5 mt-6">
                                 <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -570,15 +553,12 @@
                             </div>
                         </div>
 
-                        <!-- Testimoni 2 -->
                         <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="120">
                             <div>
                                 <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Nadia Maharani" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
                                 <h3 class="font-display font-bold text-lg text-brand-navy">Nadia Maharani</h3>
                                 <p class="text-xs font-semibold text-brand-primary mt-0.5">UI/UX Designer Intern @ Traveloka</p>
-                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
-                                    "Fitur pelacakan status lamaran sangat membantu. Saya tidak perlu menebak-nebak apakah CV sudah dibaca HRD atau belum."
-                                </p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">{{ t('testi2_quote') }}</p>
                             </div>
                             <div class="flex items-center justify-center gap-2.5 mt-6">
                                 <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -586,15 +566,12 @@
                             </div>
                         </div>
 
-                        <!-- Testimoni 3 -->
                         <div class="card-hover bg-brand-frost/70 rounded-3xl p-8 border border-brand-pale text-center flex flex-col justify-between" data-aos="fade-up" data-aos-delay="240">
                             <div>
                                 <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="Rizky Kurniawan" class="w-20 h-20 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow-md">
                                 <h3 class="font-display font-bold text-lg text-brand-navy">Rizky Kurniawan</h3>
                                 <p class="text-xs font-semibold text-brand-primary mt-0.5">Tech Lead & Mentor @ GoTo Group</p>
-                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">
-                                    "Kualitas kandidat dari Magang.id sangat siap belajar. Dashboard perusahaannya memudahkan tim kami menyaring talenta."
-                                </p>
+                                <p class="text-xs sm:text-sm text-slate-600 italic leading-relaxed mt-4">{{ t('testi3_quote') }}</p>
                             </div>
                             <div class="flex items-center justify-center gap-2.5 mt-6">
                                 <a href="javascript:void(0)" class="w-8 h-8 rounded-full bg-white border border-brand-pale text-brand-navy hover:bg-brand-primary hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -605,11 +582,10 @@
                 </div>
             </div>
 
-            <!-- GAMBAR 4 (BAGIAN ATAS): KOMUNITAS TALENTA NASIONAL CTA -->
+            <!-- KOMUNITAS TALENTA NASIONAL CTA -->
             <div class="py-16 md:py-24 bg-brand-frost border-t border-brand-pale/70">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                        <!-- Kolase Foto 4x2 dengan Badge 45K+ Mahasiswa -->
                         <div class="lg:col-span-5" data-aos="zoom-in">
                             <div class="grid grid-cols-4 gap-3 max-w-md mx-auto">
                                 <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=250&q=80" alt="Talenta 1" class="w-full h-24 rounded-2xl object-cover shadow-sm">
@@ -620,28 +596,27 @@
                                 <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=250&q=80" alt="Talenta 5" class="w-full h-24 rounded-2xl object-cover shadow-sm">
                                 <div class="w-full h-24 rounded-2xl blue-gradient-card text-white flex flex-col items-center justify-center text-center p-2 shadow-blue-glow animate-float">
                                     <span class="font-display font-extrabold text-base sm:text-lg leading-none">45K+</span>
-                                    <span class="text-[10px] font-medium text-brand-pale mt-1">Mahasiswa</span>
+                                    <span class="text-[10px] font-medium text-brand-pale mt-1">{{ t('cta_students_lbl') }}</span>
                                 </div>
                                 <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=250&q=80" alt="Talenta 6" class="w-full h-24 rounded-2xl object-cover shadow-sm">
                                 <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=250&q=80" alt="Talenta 7" class="w-full h-24 rounded-2xl object-cover shadow-sm">
                             </div>
                         </div>
 
-                        <!-- Ajakan Bergabung -->
                         <div class="lg:col-span-7 space-y-5" data-aos="fade-left">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">KOMUNITAS TALENTA NASIONAL</span>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale">{{ t('cta_badge') }}</span>
                             <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">
-                                Siap Memulai Perjalanan Karier Profesionalmu Hari Ini?
+                                {{ t('cta_title') }}
                             </h2>
                             <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-                                Bergabunglah bersama lebih dari 45.000 mahasiswa dari 300+ perguruan tinggi di seluruh Indonesia, atau daftarkan perusahaan Anda untuk menemukan kandidat magang terbaik.
+                                {{ t('cta_desc') }}
                             </p>
                             <div class="flex flex-wrap items-center gap-3 pt-2">
                                 <a href="{{ route('register') }}" class="btn-shimmer px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
-                                    Daftar Sebagai Mahasiswa
+                                    {{ t('cta_btn_student') }}
                                 </a>
                                 <a href="{{ route('register') }}" class="px-6 py-3.5 rounded-xl bg-white hover:bg-brand-ice text-brand-navy font-semibold text-sm border border-brand-pale shadow-sm transition">
-                                    Rekrut Talenta Magang
+                                    {{ t('cta_btn_company') }}
                                 </a>
                             </div>
                         </div>
@@ -1138,11 +1113,10 @@
 
     </main>
 
-    <!-- GAMBAR 4 (BAGIAN BAWAH): FOOTER LENGKAP DENGAN ALAMAT BANDA ACEH & PEMILIH BAHASA -->
+    <!-- FOOTER LENGKAP DENGAN ALAMAT BANDA ACEH & PEMILIH BAHASA -->
     <footer class="bg-brand-navy text-white pt-16 pb-10 border-t border-brand-darkBlue">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-                <!-- Kolom 1: Identitas & Alamat -->
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center gap-2.5">
                         <div class="w-10 h-10 rounded-xl blue-gradient-card flex items-center justify-center text-white shadow-blue-glow">
@@ -1151,7 +1125,7 @@
                         <span class="font-display font-extrabold text-xl tracking-tight text-white">Magang<span class="text-brand-sky">.id</span></span>
                     </div>
                     <p class="text-xs sm:text-sm text-brand-pale/80 leading-relaxed max-w-sm">
-                        Platform penghubung talenta mahasiswa Indonesia dengan ribuan peluang magang terverifikasi di perusahaan digital, startup, dan korporasi nasional.
+                        {{ t('footer_desc') }}
                     </p>
                     <ul class="space-y-2 text-xs text-brand-pale/90 pt-1">
                         <li class="flex items-center gap-2.5">
@@ -1169,28 +1143,26 @@
                     </ul>
                 </div>
 
-                <!-- Kolom 2: Navigasi Platform -->
                 <div class="md:col-span-3 space-y-3">
-                    <h4 class="font-display font-bold text-sm text-white">Navigasi Platform</h4>
+                    <h4 class="font-display font-bold text-sm text-white">{{ t('footer_nav_title') }}</h4>
                     <ul class="space-y-2.5 text-xs text-brand-pale/80">
-                        <li><button onclick="navigateTo('home')" class="hover:text-brand-sky transition">Beranda Utama</button></li>
-                        <li><button onclick="navigateTo('jobs')" class="hover:text-brand-sky transition">Cari Lowongan Magang</button></li>
-                        <li><button onclick="navigateTo('companies')" class="hover:text-brand-sky transition">Perusahaan Mitra</button></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">Portal Mahasiswa</a></li>
-                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">Portal Rekruter</a></li>
+                        <li><button onclick="navigateTo('home')" class="hover:text-brand-sky transition">{{ t('footer_nav_home') }}</button></li>
+                        <li><button onclick="navigateTo('jobs')" class="hover:text-brand-sky transition">{{ t('footer_nav_jobs') }}</button></li>
+                        <li><button onclick="navigateTo('companies')" class="hover:text-brand-sky transition">{{ t('footer_nav_companies') }}</button></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">{{ t('footer_nav_student') }}</a></li>
+                        <li><a href="{{ route('login') }}" class="hover:text-brand-sky transition">{{ t('footer_nav_recruiter') }}</a></li>
                     </ul>
                 </div>
 
-                <!-- Kolom 3: Berlangganan Info Lowongan -->
                 <div class="md:col-span-4 space-y-3">
-                    <h4 class="font-display font-bold text-sm text-white">Berlangganan Info Lowongan</h4>
+                    <h4 class="font-display font-bold text-sm text-white">{{ t('footer_sub_title') }}</h4>
                     <p class="text-xs text-brand-pale/80 leading-relaxed">
-                        Dapatkan rekomendasi lowongan magang terbaru dan tips lolos interview HRD langsung di kotak masuk emailmu setiap minggu.
+                        {{ t('footer_sub_desc') }}
                     </p>
-                    <form onsubmit="event.preventDefault(); showToast('Terima kasih! Email kamu telah terdaftar untuk info lowongan mingguan.'); this.reset();" class="flex gap-2 pt-1">
-                        <input type="email" required placeholder="Masukkan alamat email..." class="flex-grow px-4 py-2.5 rounded-xl bg-white text-brand-navy text-xs placeholder-slate-400 focus:outline-none">
+                    <form onsubmit="event.preventDefault(); showToast('Terima kasih! Email kamu telah terdaftar.'); this.reset();" class="flex gap-2 pt-1">
+                        <input type="email" required placeholder="{{ t('footer_sub_placeholder') }}" class="flex-grow px-4 py-2.5 rounded-xl bg-white text-brand-navy text-xs placeholder-slate-400 focus:outline-none">
                         <button type="submit" class="btn-shimmer px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
-                            Subscribe
+                            {{ t('footer_sub_btn') }}
                         </button>
                     </form>
                     <div class="flex items-center gap-2.5 pt-2">
@@ -1202,11 +1174,9 @@
                 </div>
             </div>
 
-            <!-- Baris Paling Bawah: Hak Cipta, Tombol Ganti Bahasa (ID / EN / MS / AR), & Top -->
             <div class="pt-8 flex flex-col lg:flex-row items-center justify-between gap-5 text-xs text-brand-pale/80">
                 <p>&copy; 2026 Magang.id — {{ t('footer_rights') }}</p>
 
-                <!-- Tombol Ganti Bahasa (ID / EN / MS / AR) -->
                 <div class="flex flex-wrap items-center justify-center gap-2 bg-brand-darkBlue/80 p-1.5 rounded-2xl border border-white/10">
                     <span class="px-2 text-brand-soft font-medium"><i class="fa-solid fa-globe mx-1"></i>Bahasa:</span>
                     <a href="{{ route('language.switch', 'id') }}"
@@ -1228,8 +1198,8 @@
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <a href="javascript:void(0)" class="hover:text-white transition">Syarat & Ketentuan</a>
-                    <a href="javascript:void(0)" class="hover:text-white transition">Kebijakan Privasi</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition">{{ t('footer_terms') }}</a>
+                    <a href="javascript:void(0)" class="hover:text-white transition">{{ t('footer_privacy') }}</a>
                     <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition group">
                         {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1 group-hover:-translate-y-0.5 transition-transform"></i>
                     </button>
@@ -1317,7 +1287,6 @@
         const loginUrl = @json(route('login'));
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
-        // Inisialisasi AOS Scroll Reveal
         AOS.init({
             once: true,
             offset: 60,
@@ -1479,7 +1448,6 @@
             setTimeout(() => { toast.remove(); }, 3500);
         }
 
-        // Efek Ketik Otomatis (Typewriter Placeholder) di Search Bar Hero
         function startTypewriterPlaceholder() {
             const input = document.getElementById('hero-search-input');
             if (!input) return;
@@ -1511,7 +1479,6 @@
             }, 95);
         }
 
-        // Animasi Angka Statistik Berhitung Naik
         function initStatsCounter() {
             const section = document.getElementById('stats-counter-section');
             if (!section) return;
