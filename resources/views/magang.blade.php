@@ -13,6 +13,9 @@
     
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -40,7 +43,7 @@
                     boxShadow: {
                         'soft': '0 10px 30px -5px rgba(13, 110, 253, 0.08)',
                         'card': '0 4px 20px rgba(6, 40, 87, 0.06)',
-                        'blue-glow': '0 8px 25px rgba(13, 110, 253, 0.3)',
+                        'blue-glow': '0 8px 25px rgba(13, 110, 253, 0.35)',
                     }
                 }
             }
@@ -53,7 +56,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #1A85FF; }
 
         .hero-overlay {
-            background: linear-gradient(135deg, rgba(6, 40, 87, 0.90) 0%, rgba(10, 54, 120, 0.84) 45%, rgba(13, 110, 253, 0.78) 100%);
+            background: linear-gradient(135deg, rgba(6, 40, 87, 0.92) 0%, rgba(10, 54, 120, 0.85) 45%, rgba(13, 110, 253, 0.78) 100%);
         }
         .blue-gradient-card {
             background: linear-gradient(135deg, #0D6EFD 0%, #1A85FF 50%, #38A3FF 100%);
@@ -61,12 +64,66 @@
         .soft-gradient-bg {
             background: linear-gradient(180deg, #F3FCFF 0%, #E8FAFF 100%);
         }
+
+        /* 1. Animasi Transisi Halaman & Staggered Cards */
         .page-section {
-            animation: fadeIn 0.28s ease-out;
+            animation: fadeInPage 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes staggerReveal {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .stagger-item {
+            animation: staggerReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* 2. Animasi Floating Badges di Hero & Gambar */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes floatDelayed {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatDelayed 5.2s ease-in-out 1s infinite;
+        }
+
+        /* 3. Efek Shimmer / Kilauan Cahaya pada Tombol Utama */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+        }
+        .btn-shimmer:hover::after {
+            left: 140%;
+        }
+
+        /* 4. Interactive Card Hover Lift */
+        .card-hover {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px -8px rgba(13, 110, 253, 0.16);
         }
     </style>
 </head>
@@ -80,7 +137,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
                 <a href="javascript:void(0)" onclick="navigateTo('home')" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-xl blue-gradient-card flex items-center justify-center text-white shadow-blue-glow group-hover:scale-105 transition">
+                    <div class="w-10 h-10 rounded-xl blue-gradient-card flex items-center justify-center text-white shadow-blue-glow group-hover:scale-105 group-hover:rotate-3 transition duration-300">
                         <i class="fa-solid fa-graduation-cap text-lg"></i>
                     </div>
                     <div>
@@ -132,9 +189,9 @@
                         <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
                             {{ t('btn_login') }}
                         </a>
-                        <a href="{{ route('register') }}" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-azure shadow-blue-glow transition flex items-center gap-2">
+                        <a href="{{ route('register') }}" class="btn-shimmer px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-azure shadow-blue-glow transition flex items-center gap-2 group">
                             <span>{{ t('btn_register') }}</span>
-                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                         </a>
                     @endauth
                 </div>
@@ -184,49 +241,114 @@
                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80" 
                      onerror="this.src='https://placehold.co/1920x800/062857/8FD3FF?text=Kolaborasi+Tim+Digital'"
                      alt="Kolaborasi Mahasiswa Magang" 
-                     class="absolute inset-0 w-full h-full object-cover object-center">
+                     class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
                 <div class="absolute inset-0 hero-overlay"></div>
 
+                <!-- Dekorasi Cahaya Latar -->
+                <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-sky/20 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-primary/30 blur-3xl"></div>
+
                 <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
-                    <div class="max-w-3xl">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-brand-soft/40 text-brand-pale text-xs sm:text-sm font-medium mb-6">
-                            <span class="w-2 h-2 rounded-full bg-brand-sky"></span>
-                            {{ t('hero_badge') }}
-                        </div>
-                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-white leading-[1.2] tracking-tight mb-5">
-                            {{ t('hero_title') }}
-                        </h1>
-                        <p class="text-brand-pale/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-                            {{ t('hero_subtitle') }}
-                        </p>
-
-                        <div class="bg-white p-2 sm:p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-2xl border border-brand-soft/40">
-                            <div class="flex-grow flex items-center px-3.5 py-2.5 bg-brand-frost rounded-xl border border-transparent focus-within:border-brand-sky transition">
-                                <i class="fa-solid fa-magnifying-glass text-brand-primary mx-2"></i>
-                                <input id="hero-search-input" type="text" placeholder="{{ t('search_placeholder') }}" 
-                                       class="w-full bg-transparent text-sm text-brand-navy placeholder-slate-400 focus:outline-none">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-8" data-aos="fade-up" data-aos-duration="750">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-brand-soft/40 text-brand-pale text-xs sm:text-sm font-medium mb-6">
+                                <span class="w-2 h-2 rounded-full bg-brand-sky animate-ping"></span>
+                                {{ t('hero_badge') }}
                             </div>
-                            <button onclick="searchFromHero()" class="px-7 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <span>{{ t('btn_search') }}</span>
-                                <i class="fa-solid fa-arrow-right text-xs"></i>
-                            </button>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-white leading-[1.2] tracking-tight mb-5">
+                                {{ t('hero_title') }}
+                            </h1>
+                            <p class="text-brand-pale/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                                {{ t('hero_subtitle') }}
+                            </p>
+
+                            <div class="bg-white p-2 sm:p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-2xl border border-brand-soft/40 focus-within:ring-4 focus-within:ring-brand-sky/30 transition">
+                                <div class="flex-grow flex items-center px-3.5 py-2.5 bg-brand-frost rounded-xl border border-transparent focus-within:border-brand-sky transition">
+                                    <i class="fa-solid fa-magnifying-glass text-brand-primary mx-2"></i>
+                                    <input id="hero-search-input" type="text" placeholder="{{ t('search_placeholder') }}" 
+                                           class="w-full bg-transparent text-sm text-brand-navy placeholder-slate-400 focus:outline-none">
+                                </div>
+                                <button onclick="searchFromHero()" class="btn-shimmer px-7 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center justify-center gap-2 whitespace-nowrap group">
+                                    <span>{{ t('btn_search') }}</span>
+                                    <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+
+                            <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-brand-pale">
+                                <span class="opacity-75">{{ t('popular_label') }}</span>
+                                <button onclick="quickFilterTag('Laravel')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 hover:-translate-y-0.5 transition">Laravel Developer</button>
+                                <button onclick="quickFilterTag('UI/UX')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 hover:-translate-y-0.5 transition">UI/UX Designer</button>
+                                <button onclick="quickFilterTag('Data')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 hover:-translate-y-0.5 transition">Data Analyst</button>
+                            </div>
                         </div>
 
-                        <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-brand-pale">
-                            <span class="opacity-75">{{ t('popular_label') }}</span>
-                            <button onclick="quickFilterTag('Laravel')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Laravel Developer</button>
-                            <button onclick="quickFilterTag('UI/UX')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">UI/UX Designer</button>
-                            <button onclick="quickFilterTag('Data')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Data Analyst</button>
+                        <!-- Floating Glassmorphism Cards di Hero Kanan -->
+                        <div class="hidden lg:flex lg:col-span-4 flex-col gap-4" data-aos="fade-left" data-aos-delay="150">
+                            <div class="animate-float bg-white/15 backdrop-blur-md border border-white/25 p-5 rounded-2xl text-white shadow-xl">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-brand-sky/30 flex items-center justify-center text-brand-soft text-lg">
+                                        <i class="fa-solid fa-building-circle-check"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-brand-pale">Mitra Terverifikasi</p>
+                                        <p class="font-display font-bold text-lg">100% Legal & Berbayar</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="animate-float-delayed bg-white/15 backdrop-blur-md border border-white/25 p-5 rounded-2xl text-white shadow-xl ms-6">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-400/25 flex items-center justify-center text-emerald-300 text-lg">
+                                        <i class="fa-solid fa-certificate"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-brand-pale">Konversi Akademik</p>
+                                        <p class="font-display font-bold text-lg">Sertifikat & SKS Resmi</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANIMATED COUNTER STATISTIK -->
+            <div class="bg-brand-frost border-b border-brand-pale/70 py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center" id="stats-counter-section">
+                        <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="0">
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-primary">
+                                <span class="counter-value" data-target="1250">0</span>+
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Lowongan Magang Aktif</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="100">
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">
+                                <span class="counter-value" data-target="340">0</span>+
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Perusahaan Mitra</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="200">
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-azure">
+                                <span class="counter-value" data-target="8500">0</span>+
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Mahasiswa Diterima</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm card-hover" data-aos="zoom-in" data-aos-delay="300">
+                            <p class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600">
+                                <span class="counter-value" data-target="98">0</span>%
+                            </p>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Tingkat Kepuasan Kampus</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- VALUE PROPOSITION -->
-            <div class="py-16 md:py-24 bg-white">
+            <div class="py-16 md:py-24 bg-white overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                        <div class="lg:col-span-6 space-y-5">
+                        <div class="lg:col-span-6 space-y-5" data-aos="fade-right">
                             <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider">{{ t('why_badge') }}</span>
                             <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">{{ t('why_title') }}</h2>
                             <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
@@ -238,15 +360,15 @@
                                 <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ t('why_point_3') }}</li>
                             </ul>
                             <div class="pt-3">
-                                <button onclick="navigateTo('jobs')" class="px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition inline-flex items-center gap-2">
+                                <button onclick="navigateTo('jobs')" class="btn-shimmer px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition inline-flex items-center gap-2 group">
                                     <span>{{ t('btn_explore') }}</span>
-                                    <i class="fa-solid fa-compass"></i>
+                                    <i class="fa-solid fa-compass group-hover:rotate-45 transition-transform duration-300"></i>
                                 </button>
                             </div>
                         </div>
-                        <div class="lg:col-span-6">
-                            <div class="relative">
-                                <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-pale to-brand-ice -rotate-2"></div>
+                        <div class="lg:col-span-6" data-aos="fade-left">
+                            <div class="relative group">
+                                <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-pale to-brand-ice -rotate-2 group-hover:rotate-0 transition-transform duration-500"></div>
                                 <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80" alt="Mahasiswa Bekerja" class="relative rounded-2xl w-full h-[340px] sm:h-[400px] object-cover shadow-soft border border-brand-pale">
                             </div>
                         </div>
@@ -257,46 +379,46 @@
             <!-- KATEGORI UNGGULAN -->
             <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="text-center max-w-2xl mx-auto mb-12">
+                    <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
                         <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale mb-3">{{ t('cat_badge') }}</span>
                         <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ t('cat_title') }}</h2>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
+                        <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="0">
                             <div>
-                                <div class="h-44 rounded-xl blue-gradient-card p-6 flex flex-col justify-between text-white mb-6">
+                                <div class="h-44 rounded-xl blue-gradient-card p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
                                     <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">IT & Software</span>
-                                    <div><i class="fa-solid fa-laptop-code text-3xl mb-2"></i><p class="font-display font-bold text-lg">Software & Web Engineering</p></div>
+                                    <div><i class="fa-solid fa-laptop-code text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">Software & Web Engineering</p></div>
                                 </div>
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Fullstack & Backend Developer</h3>
                                 <p class="text-slate-600 text-sm mb-6">Bangun aplikasi web berskala industri menggunakan Laravel, React, dan cloud modern.</p>
                             </div>
-                            <button onclick="quickFilterCategory('IT & Software')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('IT & Software')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
+                        <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="120">
                             <div>
-                                <div class="h-44 rounded-xl bg-gradient-to-br from-brand-azure via-brand-sky to-brand-soft p-6 flex flex-col justify-between text-white mb-6">
+                                <div class="h-44 rounded-xl bg-gradient-to-br from-brand-azure via-brand-sky to-brand-soft p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
                                     <span class="self-start px-3 py-1 rounded-full bg-brand-navy/25 text-xs font-semibold">Desain & Kreatif</span>
-                                    <div><i class="fa-solid fa-layer-group text-3xl mb-2"></i><p class="font-display font-bold text-lg">UI/UX & Product Design</p></div>
+                                    <div><i class="fa-solid fa-layer-group text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">UI/UX & Product Design</p></div>
                                 </div>
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Product Designer & Researcher</h3>
                                 <p class="text-slate-600 text-sm mb-6">Rancang pengalaman pengguna yang intuitif mulai dari wireframing hingga design system di Figma.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
+                        <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="240">
                             <div>
-                                <div class="h-44 rounded-xl bg-gradient-to-br from-brand-navy via-brand-darkBlue to-brand-primary p-6 flex flex-col justify-between text-white mb-6">
+                                <div class="h-44 rounded-xl bg-gradient-to-br from-brand-navy via-brand-darkBlue to-brand-primary p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
                                     <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">Data & AI</span>
-                                    <div><i class="fa-solid fa-chart-line text-3xl mb-2"></i><p class="font-display font-bold text-lg">Data Science & Analytics</p></div>
+                                    <div><i class="fa-solid fa-chart-line text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">Data Science & Analytics</p></div>
                                 </div>
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Data Analyst & BI Intern</h3>
                                 <p class="text-slate-600 text-sm mb-6">Olah data transaksi dan bangun dashboard insight bisnis untuk mendukung keputusan strategis.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Data & AI')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('Data & AI')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
                     </div>
                 </div>
@@ -321,7 +443,7 @@
 
                             <div>
                                 <label class="block text-xs font-semibold text-brand-navy mb-1.5">Posisi / Keahlian</label>
-                                <input id="filter-keyword" oninput="applyJobFilters()" type="text" placeholder="Contoh: Laravel, Figma..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                <input id="filter-keyword" oninput="applyJobFilters()" type="text" placeholder="Contoh: Laravel, Figma..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm focus:border-brand-primary focus:outline-none transition">
                             </div>
 
                             <div>
@@ -348,10 +470,10 @@
                             <div>
                                 <label class="block text-xs font-semibold text-brand-navy mb-2">Sistem Kerja</label>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="" checked onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white">Semua</span></label>
-                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="WFH" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white">WFH</span></label>
-                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="Hybrid" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white">Hybrid</span></label>
-                                    <label class="cursor-pointer col-span-3"><input type="radio" name="work_type" value="WFO" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white">WFO (Kantor)</span></label>
+                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="" checked onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white transition">Semua</span></label>
+                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="WFH" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white transition">WFH</span></label>
+                                    <label class="cursor-pointer"><input type="radio" name="work_type" value="Hybrid" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white transition">Hybrid</span></label>
+                                    <label class="cursor-pointer col-span-3"><input type="radio" name="work_type" value="WFO" onchange="applyJobFilters()" class="peer hidden"><span class="block text-center py-2 rounded-xl border border-brand-pale text-xs font-semibold text-slate-600 peer-checked:bg-brand-primary peer-checked:text-white transition">WFO (Kantor)</span></label>
                                 </div>
                             </div>
 
@@ -370,9 +492,10 @@
                         </div>
 
                         <div id="jobs-list-container" class="space-y-4">
-                            @foreach($internships as $job)
+                            @foreach($internships as $index => $job)
                                 @php $isSaved = in_array($job->id, $savedJobIds); @endphp
-                                <div class="job-card bg-white rounded-2xl p-6 shadow-card border border-brand-pale hover:border-brand-sky transition flex flex-col sm:flex-row justify-between gap-5"
+                                <div class="job-card card-hover stagger-item bg-white rounded-2xl p-6 shadow-card border border-brand-pale hover:border-brand-sky flex flex-col sm:flex-row justify-between gap-5"
+                                     style="animation-delay: {{ $index * 60 }}ms"
                                      data-title="{{ strtolower($job->title) }}"
                                      data-company="{{ strtolower($job->company->name) }}"
                                      data-city="{{ $job->city }}"
@@ -387,7 +510,7 @@
                                             </div>
                                             <div>
                                                 <div class="flex flex-wrap items-center gap-2">
-                                                    <h3 class="font-display font-bold text-lg text-brand-navy hover:text-brand-primary cursor-pointer" onclick="openJobDetailModal({{ $job->id }})">{{ $job->title }}</h3>
+                                                    <h3 class="font-display font-bold text-lg text-brand-navy hover:text-brand-primary cursor-pointer transition" onclick="openJobDetailModal({{ $job->id }})">{{ $job->title }}</h3>
                                                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $job->is_paid ? 'bg-brand-ice text-brand-primary' : 'bg-slate-100 text-slate-600' }}">
                                                         {{ $job->is_paid ? 'Paid Internship' : 'Unpaid' }}
                                                     </span>
@@ -415,19 +538,19 @@
                                         @auth
                                             <form method="POST" action="{{ route('internships.save', $job->id) }}">
                                                 @csrf
-                                                <button type="submit" class="p-2.5 rounded-xl border {{ $isSaved ? 'bg-brand-ice border-brand-primary text-brand-primary' : 'bg-white border-brand-pale text-slate-400 hover:text-brand-primary' }} transition" title="Simpan Lowongan">
+                                                <button type="submit" class="p-2.5 rounded-xl border {{ $isSaved ? 'bg-brand-ice border-brand-primary text-brand-primary' : 'bg-white border-brand-pale text-slate-400 hover:text-brand-primary' }} hover:scale-105 transition" title="Simpan Lowongan">
                                                     <i class="{{ $isSaved ? 'fa-solid' : 'fa-regular' }} fa-bookmark"></i>
                                                 </button>
                                             </form>
                                         @else
-                                            <a href="{{ route('login') }}" class="p-2.5 rounded-xl border bg-white border-brand-pale text-slate-400 hover:text-brand-primary transition" title="Login untuk menyimpan">
+                                            <a href="{{ route('login') }}" class="p-2.5 rounded-xl border bg-white border-brand-pale text-slate-400 hover:text-brand-primary hover:scale-105 transition" title="Login untuk menyimpan">
                                                 <i class="fa-regular fa-bookmark"></i>
                                             </a>
                                         @endauth
 
                                         <div class="text-end">
                                             <p class="text-[11px] text-slate-400 mb-2">Tenggat: {{ $job->deadline }}</p>
-                                            <button onclick="openJobDetailModal({{ $job->id }})" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
+                                            <button onclick="openJobDetailModal({{ $job->id }})" class="btn-shimmer px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
                                                 {{ t('btn_detail_apply') }}
                                             </button>
                                         </div>
@@ -449,8 +572,8 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    @foreach($companies as $comp)
-                        <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale flex flex-col justify-between">
+                    @foreach($companies as $index => $comp)
+                        <div class="card-hover stagger-item bg-white rounded-2xl p-6 shadow-card border border-brand-pale flex flex-col justify-between" style="animation-delay: {{ $index * 70 }}ms">
                             <div>
                                 <div class="flex items-start justify-between gap-3 mb-4">
                                     <div class="w-12 h-12 rounded-xl blue-gradient-card text-white font-display font-bold flex items-center justify-center text-lg">
@@ -466,7 +589,7 @@
                             </div>
                             <div class="pt-5 mt-5 border-t border-brand-pale flex items-center justify-between">
                                 <span class="text-xs font-bold text-brand-navy">{{ $comp->internships_count }} Lowongan Aktif</span>
-                                <button onclick="navigateTo('jobs')" class="text-xs font-semibold text-brand-primary hover:underline">Lihat Posisi <i class="fa-solid fa-arrow-right mx-1"></i></button>
+                                <button onclick="navigateTo('jobs')" class="text-xs font-semibold text-brand-primary hover:underline group">Lihat Posisi <i class="fa-solid fa-arrow-right mx-1 group-hover:translate-x-1 transition-transform"></i></button>
                             </div>
                         </div>
                     @endforeach
@@ -494,25 +617,25 @@
                                     </p>
                                 </div>
                             </div>
-                            <button onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
+                            <button onclick="navigateTo('jobs')" class="btn-shimmer px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
                                 <i class="fa-solid fa-plus mx-1"></i> {{ t('nav_jobs') }}
                             </button>
                         </div>
 
                         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                            <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                                 <p class="text-xs text-slate-500 font-medium">Total Lamaran Terkirim</p>
                                 <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">{{ $candidateApplications->count() }}</p>
                             </div>
-                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                            <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                                 <p class="text-xs text-slate-500 font-medium">Sedang Direview HRD</p>
                                 <p class="font-display font-extrabold text-2xl text-brand-primary mt-1">{{ $candidateApplications->where('status', 'reviewed')->count() }}</p>
                             </div>
-                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                            <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                                 <p class="text-xs text-slate-500 font-medium">Tahap Interview</p>
                                 <p class="font-display font-extrabold text-2xl text-amber-500 mt-1">{{ $candidateApplications->where('status', 'interview')->count() }}</p>
                             </div>
-                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                            <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
                                 <p class="text-xs text-slate-500 font-medium">Lowongan Tersimpan</p>
                                 <p class="font-display font-extrabold text-2xl text-brand-azure mt-1">{{ count($savedJobIds) }}</p>
                             </div>
@@ -558,7 +681,7 @@
 
                         <div id="cand-tab-saved" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
                             @forelse($internships->whereIn('id', $savedJobIds) as $saved)
-                                <div class="bg-white p-5 rounded-2xl border border-brand-pale flex items-center justify-between gap-4">
+                                <div class="card-hover bg-white p-5 rounded-2xl border border-brand-pale flex items-center justify-between gap-4">
                                     <div>
                                         <h4 class="font-bold text-sm text-brand-navy">{{ $saved->title }}</h4>
                                         <p class="text-xs text-slate-500">{{ $saved->company->name }} • {{ $saved->city }}</p>
@@ -610,7 +733,7 @@
                                     @endif
                                 </div>
                                 <div class="md:col-span-2 flex justify-end pt-2">
-                                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
+                                    <button type="submit" class="btn-shimmer px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
                                         Simpan Perubahan Profil
                                     </button>
                                 </div>
@@ -634,28 +757,28 @@
                                 </div>
                                 <p class="text-slate-600 text-sm mt-1">{{ $myCompany->name ?? 'Perusahaan Mitra' }} • Kelola lowongan & seleksi kandidat magang.</p>
                             </div>
-                            <button onclick="openNewJobModal()" class="px-5 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center gap-2 self-start">
+                            <button onclick="openNewJobModal()" class="btn-shimmer px-5 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center gap-2 self-start">
                                 <i class="fa-solid fa-plus"></i>
                                 <span>Buat Lowongan Baru</span>
                             </button>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                            <div class="card-hover bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
                                 <div>
                                     <p class="text-xs text-slate-500 font-medium">Lowongan Aktif</p>
                                     <p class="font-display font-extrabold text-3xl text-brand-navy mt-1">{{ $myCompany ? $myCompany->internships->count() : 0 }}</p>
                                 </div>
                                 <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-primary flex items-center justify-center text-xl"><i class="fa-solid fa-briefcase"></i></div>
                             </div>
-                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                            <div class="card-hover bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
                                 <div>
                                     <p class="text-xs text-slate-500 font-medium">Total Pelamar Masuk</p>
                                     <p class="font-display font-extrabold text-3xl text-brand-azure mt-1">{{ $companyApplicants->count() }}</p>
                                 </div>
                                 <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-azure flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
                             </div>
-                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                            <div class="card-hover bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
                                 <div>
                                     <p class="text-xs text-slate-500 font-medium">Kandidat Lolos / Accepted</p>
                                     <p class="font-display font-extrabold text-3xl text-emerald-600 mt-1">{{ $companyApplicants->where('status', 'accepted')->count() }}</p>
@@ -815,15 +938,15 @@
                 </a>
             </div>
 
-            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition">
-                {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1"></i>
+            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition group">
+                {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1 group-hover:-translate-y-0.5 transition-transform"></i>
             </button>
         </div>
     </footer>
 
     <!-- MODAL 1: DETAIL LOWONGAN & FORM LAMAR -->
     <div id="job-detail-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative my-8">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative my-8 page-section">
             <button onclick="closeModal('job-detail-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-frost hover:bg-brand-ice text-brand-navy flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -833,7 +956,7 @@
 
     <!-- MODAL 2: BUAT LOWONGAN BARU -->
     <div id="new-job-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative my-8">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative my-8 page-section">
             <button onclick="closeModal('new-job-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-frost hover:bg-brand-ice text-brand-navy flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -884,11 +1007,14 @@
                 </div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('new-job-modal')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-brand-frost">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow">Publikasikan Lowongan</button>
+                    <button type="submit" class="btn-shimmer px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow">Publikasikan Lowongan</button>
                 </div>
             </form>
         </div>
     </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <!-- JAVASCRIPT -->
     <script>
@@ -897,6 +1023,14 @@
         const loginUrl = @json(route('login'));
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
+        // Inisialisasi AOS Scroll Reveal
+        AOS.init({
+            once: true,
+            offset: 60,
+            duration: 650,
+            easing: 'ease-out-cubic'
+        });
+
         function navigateTo(pageId) {
             const target = document.getElementById(`page-${pageId}`);
             if (!target) return;
@@ -904,6 +1038,13 @@
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
             target.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Trigger ulang animasi staggered pada kartu saat tab dibuka
+            target.querySelectorAll('.stagger-item').forEach((item, idx) => {
+                item.style.animation = 'none';
+                item.offsetHeight;
+                item.style.animation = `staggerReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${idx * 60}ms both`;
+            });
 
             document.querySelectorAll('.nav-link').forEach(link => {
                 if (link.dataset.nav === pageId) {
@@ -956,6 +1097,9 @@
 
                 if (matchKeyword && matchCity && matchCategory && matchWorkType && matchPaid) {
                     card.classList.remove('hidden');
+                    card.style.animation = 'none';
+                    card.offsetHeight;
+                    card.style.animation = `staggerReveal 0.35s cubic-bezier(0.16, 1, 0.3, 1) ${visibleCount * 50}ms both`;
                     visibleCount++;
                 } else {
                     card.classList.add('hidden');
@@ -987,13 +1131,13 @@
                     </div>
                     <div class="flex justify-end gap-2 pt-2">
                         <button type="button" onclick="closeModal('job-detail-modal')" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-brand-frost">Tutup</button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow">Kirim Lamaran Sekarang</button>
+                        <button type="submit" class="btn-shimmer px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow">Kirim Lamaran Sekarang</button>
                     </div>
                 </form>
             ` : `
                 <div class="pt-4 border-t border-brand-pale flex flex-col sm:flex-row items-center justify-between gap-3 bg-brand-frost p-4 rounded-2xl">
                     <p class="text-xs text-slate-600">Silakan login sebagai Mahasiswa untuk melamar posisi ini.</p>
-                    <a href="${loginUrl}" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow whitespace-nowrap">Masuk untuk Lamar</a>
+                    <a href="${loginUrl}" class="btn-shimmer px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow whitespace-nowrap">Masuk untuk Lamar</a>
                 </div>
             `;
 
@@ -1036,16 +1180,83 @@
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-brand-navy border-brand-sky text-white text-xs sm:text-sm font-medium shadow-2xl border transition-all duration-300`;
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-brand-navy border-brand-sky text-white text-xs sm:text-sm font-medium shadow-2xl border transition-all duration-300 page-section`;
             toast.innerHTML = `<i class="fa-solid fa-circle-check text-brand-sky text-base"></i><span>${message}</span>`;
             container.appendChild(toast);
             setTimeout(() => { toast.remove(); }, 3500);
+        }
+
+        // Efek Ketik Otomatis (Typewriter Placeholder) di Search Bar Hero
+        function startTypewriterPlaceholder() {
+            const input = document.getElementById('hero-search-input');
+            if (!input) return;
+            const phrases = [
+                'Laravel Backend Developer...',
+                'UI/UX Product Designer...',
+                'Data Analyst & BI Intern...',
+                'Digital Marketing Specialist...'
+            ];
+            let phraseIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            setInterval(() => {
+                if (document.activeElement === input || input.value.length > 0) return;
+                const current = phrases[phraseIdx];
+                if (!isDeleting) {
+                    charIdx++;
+                    input.setAttribute('placeholder', current.substring(0, charIdx));
+                    if (charIdx === current.length) isDeleting = true;
+                } else {
+                    charIdx--;
+                    input.setAttribute('placeholder', current.substring(0, charIdx));
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                    }
+                }
+            }, 95);
+        }
+
+        // Animasi Angka Statistik Berhitung Naik
+        function initStatsCounter() {
+            const section = document.getElementById('stats-counter-section');
+            if (!section) return;
+            let started = false;
+
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !started) {
+                    started = true;
+                    document.querySelectorAll('.counter-value').forEach(el => {
+                        const target = parseInt(el.dataset.target, 10);
+                        const duration = 1400;
+                        const stepTime = 20;
+                        const increment = Math.max(1, Math.ceil(target / (duration / stepTime)));
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                el.textContent = target.toLocaleString('id-ID');
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = current.toLocaleString('id-ID');
+                            }
+                        }, stepTime);
+                    });
+                }
+            }, { threshold: 0.3 });
+
+            observer.observe(section);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const activeTab = urlParams.get('tab');
             if (activeTab) navigateTo(activeTab);
+
+            startTypewriterPlaceholder();
+            initStatsCounter();
 
             @if(session('success'))
                 showToast(@json(session('success')), 'success');
