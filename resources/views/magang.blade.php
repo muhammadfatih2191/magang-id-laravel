@@ -88,15 +88,15 @@
                 </span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="navigateTo('home')" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">{{ __('nav_home') }}</button>
+                <button onclick="navigateTo('home')" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">{{ t('nav_home') }}</button>
                 <a href="{{ route('role.switch', 'candidate') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-user-graduate mx-1 text-brand-soft"></i>{{ __('nav_student') }}
+                    <i class="fa-solid fa-user-graduate mx-1 text-brand-soft"></i>{{ t('nav_student') }}
                 </a>
                 <a href="{{ route('role.switch', 'company') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-building mx-1 text-brand-soft"></i>{{ __('nav_company_panel') }}
+                    <i class="fa-solid fa-building mx-1 text-brand-soft"></i>{{ t('nav_company_panel') }}
                 </a>
                 <a href="{{ route('role.switch', 'admin') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-shield-halved mx-1 text-brand-soft"></i>{{ __('nav_admin') }}
+                    <i class="fa-solid fa-shield-halved mx-1 text-brand-soft"></i>{{ t('nav_admin') }}
                 </a>
             </div>
         </div>
@@ -117,12 +117,12 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-1">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">{{ __('nav_home') }}</button>
-                    <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_jobs') }}</button>
-                    <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_companies') }}</button>
-                    <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_student') }}</button>
-                    <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_company_panel') }}</button>
-                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ __('nav_admin') }}</button>
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">{{ t('nav_home') }}</button>
+                    <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_jobs') }}</button>
+                    <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_companies') }}</button>
+                    <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_student') }}</button>
+                    <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_company_panel') }}</button>
+                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_admin') }}</button>
                 </nav>
 
                 <div class="hidden sm:flex items-center gap-3">
@@ -130,15 +130,15 @@
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 transition">
-                                {{ __('btn_logout') }} ({{ Auth::user()->name }})
+                                {{ t('btn_logout') }} ({{ Auth::user()->name }})
                             </button>
                         </form>
                     @else
                         <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
-                            {{ __('btn_login') }}
+                            {{ t('btn_login') }}
                         </button>
                         <a href="{{ route('register') }}" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-azure shadow-blue-glow transition flex items-center gap-2">
-                            <span>{{ __('btn_register') }}</span>
+                            <span>{{ t('btn_register') }}</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     @endauth
@@ -151,12 +151,12 @@
         </div>
 
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand-pale px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
-            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy hover:bg-brand-ice">{{ __('nav_home') }}</button>
-            <button onclick="navigateTo('jobs'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_jobs') }}</button>
-            <button onclick="navigateTo('companies'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_companies') }}</button>
-            <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_student') }}</button>
-            <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_company_panel') }}</button>
-            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ __('nav_admin') }}</button>
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy hover:bg-brand-ice">{{ t('nav_home') }}</button>
+            <button onclick="navigateTo('jobs'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_jobs') }}</button>
+            <button onclick="navigateTo('companies'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_companies') }}</button>
+            <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_student') }}</button>
+            <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_company_panel') }}</button>
+            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_admin') }}</button>
         </div>
     </header>
 
@@ -176,29 +176,29 @@
                     <div class="max-w-3xl">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-brand-soft/40 text-brand-pale text-xs sm:text-sm font-medium mb-6">
                             <span class="w-2 h-2 rounded-full bg-brand-sky"></span>
-                            {{ __('hero_badge') }}
+                            {{ t('hero_badge') }}
                         </div>
                         <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] text-white leading-[1.2] tracking-tight mb-5">
-                            {{ __('hero_title') }}
+                            {{ t('hero_title') }}
                         </h1>
                         <p class="text-brand-pale/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-                            {{ __('hero_subtitle') }}
+                            {{ t('hero_subtitle') }}
                         </p>
 
                         <div class="bg-white p-2 sm:p-2.5 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-2xl border border-brand-soft/40">
                             <div class="flex-grow flex items-center px-3.5 py-2.5 bg-brand-frost rounded-xl border border-transparent focus-within:border-brand-sky transition">
                                 <i class="fa-solid fa-magnifying-glass text-brand-primary mx-2"></i>
-                                <input id="hero-search-input" type="text" placeholder="{{ __('search_placeholder') }}" 
+                                <input id="hero-search-input" type="text" placeholder="{{ t('search_placeholder') }}" 
                                        class="w-full bg-transparent text-sm text-brand-navy placeholder-slate-400 focus:outline-none">
                             </div>
                             <button onclick="searchFromHero()" class="px-7 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center justify-center gap-2 whitespace-nowrap">
-                                <span>{{ __('btn_search') }}</span>
+                                <span>{{ t('btn_search') }}</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </button>
                         </div>
 
                         <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-brand-pale">
-                            <span class="opacity-75">{{ __('popular_label') }}</span>
+                            <span class="opacity-75">{{ t('popular_label') }}</span>
                             <button onclick="quickFilterTag('Laravel')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Laravel Developer</button>
                             <button onclick="quickFilterTag('UI/UX')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">UI/UX Designer</button>
                             <button onclick="quickFilterTag('Data')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-brand-primary/80 border border-white/20 transition">Data Analyst</button>
@@ -212,19 +212,19 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                         <div class="lg:col-span-6 space-y-5">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider">{{ __('why_badge') }}</span>
-                            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">{{ __('why_title') }}</h2>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-ice text-brand-primary font-semibold text-xs uppercase tracking-wider">{{ t('why_badge') }}</span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy leading-tight">{{ t('why_title') }}</h2>
                             <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                                {{ __('why_desc') }}
+                                {{ t('why_desc') }}
                             </p>
                             <ul class="space-y-3 pt-1">
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_1') }}</li>
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_2') }}</li>
-                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ __('why_point_3') }}</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ t('why_point_1') }}</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ t('why_point_2') }}</li>
+                                <li class="flex items-center gap-3 text-sm text-brand-navy font-medium"><span class="w-6 h-6 rounded-full bg-brand-ice text-brand-primary flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>{{ t('why_point_3') }}</li>
                             </ul>
                             <div class="pt-3">
                                 <button onclick="navigateTo('jobs')" class="px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition inline-flex items-center gap-2">
-                                    <span>{{ __('btn_explore') }}</span>
+                                    <span>{{ t('btn_explore') }}</span>
                                     <i class="fa-solid fa-compass"></i>
                                 </button>
                             </div>
@@ -243,8 +243,8 @@
             <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-12">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale mb-3">{{ __('cat_badge') }}</span>
-                        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ __('cat_title') }}</h2>
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white text-brand-primary font-semibold text-xs uppercase tracking-wider border border-brand-pale mb-3">{{ t('cat_badge') }}</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-brand-navy">{{ t('cat_title') }}</h2>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -257,7 +257,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Fullstack & Backend Developer</h3>
                                 <p class="text-slate-600 text-sm mb-6">Bangun aplikasi web berskala industri menggunakan Laravel, React, dan cloud modern.</p>
                             </div>
-                            <button onclick="quickFilterCategory('IT & Software')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('IT & Software')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
 
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
@@ -269,7 +269,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Product Designer & Researcher</h3>
                                 <p class="text-slate-600 text-sm mb-6">Rancang pengalaman pengguna yang intuitif mulai dari wireframing hingga design system di Figma.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('Desain & Kreatif')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
 
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between">
@@ -281,7 +281,7 @@
                                 <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Data Analyst & BI Intern</h3>
                                 <p class="text-slate-600 text-sm mb-6">Olah data transaksi dan bangun dashboard insight bisnis untuk mendukung keputusan strategis.</p>
                             </div>
-                            <button onclick="quickFilterCategory('Data & AI')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ __('btn_apply_now') }}</button>
+                            <button onclick="quickFilterCategory('Data & AI')" class="w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
                     </div>
                 </div>
@@ -292,15 +292,15 @@
         <section id="page-jobs" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="mb-8">
-                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">{{ __('jobs_title') }}</h1>
-                    <p class="text-slate-600 text-sm mt-1">{{ __('jobs_subtitle') }}</p>
+                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">{{ t('jobs_title') }}</h1>
+                    <p class="text-slate-600 text-sm mt-1">{{ t('jobs_subtitle') }}</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     <aside class="lg:col-span-4 xl:col-span-3">
                         <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale sticky top-24 space-y-5">
                             <div class="flex items-center justify-between border-b border-brand-pale pb-3">
-                                <h2 class="font-display font-bold text-base text-brand-navy"><i class="fa-solid fa-sliders text-brand-primary mx-1"></i> {{ __('filter_title') }}</h2>
+                                <h2 class="font-display font-bold text-base text-brand-navy"><i class="fa-solid fa-sliders text-brand-primary mx-1"></i> {{ t('filter_title') }}</h2>
                                 <button onclick="resetJobFilters()" class="text-xs font-semibold text-brand-primary hover:underline">Reset</button>
                             </div>
 
@@ -406,7 +406,7 @@
                                         <div class="text-end">
                                             <p class="text-[11px] text-slate-400 mb-2">Tenggat: {{ $job->deadline }}</p>
                                             <button onclick="openJobDetailModal({{ $job->id }})" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
-                                                {{ __('btn_detail_apply') }}
+                                                {{ t('btn_detail_apply') }}
                                             </button>
                                         </div>
                                     </div>
@@ -471,7 +471,7 @@
                         </div>
                     </div>
                     <button onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
-                        <i class="fa-solid fa-plus mx-1"></i> {{ __('nav_jobs') }}
+                        <i class="fa-solid fa-plus mx-1"></i> {{ t('nav_jobs') }}
                     </button>
                 </div>
 
@@ -758,7 +758,7 @@
     <!-- FOOTER DENGAN PEMILIH BAHASA DI PALING BAWAH -->
     <footer class="bg-brand-navy text-white pt-10 pb-8 border-t border-brand-darkBlue">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-brand-pale/80">
-            <p>&copy; 2026 Magang.id — {{ __('footer_rights') }}</p>
+            <p>&copy; 2026 Magang.id — {{ t('footer_rights') }}</p>
 
             <!-- Tombol Ganti Bahasa (ID / EN / MS / AR) -->
             <div class="flex flex-wrap items-center justify-center gap-2 bg-brand-darkBlue/80 p-1.5 rounded-2xl border border-white/10">
@@ -782,7 +782,7 @@
             </div>
 
             <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-brand-primary text-white transition">
-                {{ __('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1"></i>
+                {{ t('back_to_top') }} <i class="fa-solid fa-arrow-up mx-1"></i>
             </button>
         </div>
     </footer>
@@ -863,20 +863,20 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="text-center mb-6">
-                <h2 class="font-display font-bold text-xl text-brand-navy">{{ __('btn_login') }} — Magang.id</h2>
+                <h2 class="font-display font-bold text-xl text-brand-navy">{{ t('btn_login') }} — Magang.id</h2>
                 <p class="text-xs text-slate-500 mt-1">Pilih akun demo atau gunakan form login</p>
             </div>
             <div class="space-y-3">
                 <a href="{{ route('role.switch', 'candidate') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-primary bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>{{ __('nav_student') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>{{ t('nav_student') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-primary"></i>
                 </a>
                 <a href="{{ route('role.switch', 'company') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-azure bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>{{ __('nav_company_panel') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>{{ t('nav_company_panel') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-azure"></i>
                 </a>
                 <a href="{{ route('role.switch', 'admin') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-navy bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>{{ __('nav_admin') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>{{ t('nav_admin') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-navy"></i>
                 </a>
                 <div class="pt-2 text-center">
