@@ -13,19 +13,29 @@ Route::get('/lang/{locale}', function (string $locale) {
     return back();
 })->name('language.switch');
 
+// Switch Role Demo (Dari Modal Login Cepat)
 Route::get('/switch-role/{role}', [MagangController::class, 'switchRole'])->name('role.switch');
 
-// Aksi Mahasiswa
-Route::post('/internships/{internship}/apply', [MagangController::class, 'applyJob'])->name('internships.apply');
-Route::post('/internships/{internship}/save', [MagangController::class, 'toggleSaveJob'])->name('internships.save');
-Route::post('/candidate/profile', [MagangController::class, 'updateCandidateProfile'])->name('candidate.profile.update');
+// Redirect otomatis setelah login/register standar menuju panel sesuai role
+Route::get('/dashboard', function () {
+    $role = auth()->user()->role ?? 'candidate';
+    return redirect()->route('home', ['tab' => $role]);
+})->middleware('auth')->name('dashboard');
 
-// Aksi Perusahaan
-Route::post('/company/internships', [MagangController::class, 'storeInternship'])->name('company.internships.store');
-Route::patch('/company/applications/{application}', [MagangController::class, 'updateApplicationStatus'])->name('company.applications.status');
+// Aksi Khusus User yang Sudah Login
+Route::middleware('auth')->group(function () {
+    // Aksi Mahasiswa
+    Route::post('/internships/{internship}/apply', [MagangController::class, 'applyJob'])->name('internships.apply');
+    Route::post('/internships/{internship}/save', [MagangController::class, 'toggleSaveJob'])->name('internships.save');
+    Route::post('/candidate/profile', [MagangController::class, 'updateCandidateProfile'])->name('candidate.profile.update');
 
-// Aksi Admin
-Route::patch('/admin/companies/{company}/verify', [MagangController::class, 'verifyCompany'])->name('admin.companies.verify');
-Route::post('/admin/categories', [MagangController::class, 'storeCategory'])->name('admin.categories.store');
+    // Aksi Perusahaan
+    Route::post('/company/internships', [MagangController::class, 'storeInternship'])->name('company.internships.store');
+    Route::patch('/company/applications/{application}', [MagangController::class, 'updateApplicationStatus'])->name('company.applications.status');
+
+    // Aksi Admin
+    Route::patch('/admin/companies/{company}/verify', [MagangController::class, 'verifyCompany'])->name('admin.companies.verify');
+    Route::post('/admin/categories', [MagangController::class, 'storeCategory'])->name('admin.categories.store');
+});
 
 require __DIR__.'/auth.php';

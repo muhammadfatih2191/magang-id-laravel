@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Magang.id — Portal Pencarian Magang & Talenta Digital Indonesia</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & Cairo (untuk Bahasa Arab) -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -75,34 +75,7 @@
     <!-- TOAST NOTIFICATION -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- TOP BAR ROLE SWITCHER -->
-    <div class="bg-brand-navy text-white text-xs py-2 px-4 border-b border-brand-darkBlue">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 bg-brand-primary/30 border border-brand-sky/40 text-brand-pale px-2.5 py-0.5 rounded-full font-medium">
-                    <span class="w-2 h-2 rounded-full bg-brand-sky animate-pulse"></span>
-                    Magang.id Live
-                </span>
-                <span class="hidden sm:inline text-brand-pale/80">
-                    Akun aktif: <strong>{{ Auth::user()->name ?? 'Aulia Zahra (Demo)' }}</strong>
-                </span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="navigateTo('home')" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">{{ t('nav_home') }}</button>
-                <a href="{{ route('role.switch', 'candidate') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-user-graduate mx-1 text-brand-soft"></i>{{ t('nav_student') }}
-                </a>
-                <a href="{{ route('role.switch', 'company') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-building mx-1 text-brand-soft"></i>{{ t('nav_company_panel') }}
-                </a>
-                <a href="{{ route('role.switch', 'admin') }}" class="role-pill px-2.5 py-1 rounded-md bg-white/10 hover:bg-brand-primary transition text-white font-medium">
-                    <i class="fa-solid fa-shield-halved mx-1 text-brand-soft"></i>{{ t('nav_admin') }}
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- NAVBAR UTAMA -->
+    <!-- NAVBAR UTAMA (Publik hanya melihat menu umum; menu panel muncul sesuai role yang login) -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-pale/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
@@ -117,20 +90,42 @@
                 </a>
 
                 <nav class="hidden lg:flex items-center gap-1">
+                    <!-- Menu Publik -->
                     <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice transition">{{ t('nav_home') }}</button>
                     <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_jobs') }}</button>
                     <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_companies') }}</button>
-                    <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_student') }}</button>
-                    <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_company_panel') }}</button>
-                    <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_admin') }}</button>
+
+                    <!-- Menu Khusus Role Setelah Login -->
+                    @auth
+                        @if(Auth::user()->role === 'candidate')
+                            <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">
+                                <i class="fa-solid fa-user-graduate mx-1 text-brand-primary"></i>{{ t('nav_student') }}
+                            </button>
+                        @endif
+
+                        @if(Auth::user()->role === 'company')
+                            <button onclick="navigateTo('company')" data-nav="company" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">
+                                <i class="fa-solid fa-building mx-1 text-brand-azure"></i>{{ t('nav_company_panel') }}
+                            </button>
+                        @endif
+
+                        @if(Auth::user()->role === 'admin')
+                            <button onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">
+                                <i class="fa-solid fa-shield-halved mx-1 text-brand-navy"></i>{{ t('nav_admin') }}
+                            </button>
+                        @endif
+                    @endauth
                 </nav>
 
                 <div class="hidden sm:flex items-center gap-3">
                     @auth
+                        <span class="text-xs font-semibold text-brand-navy bg-brand-ice px-3 py-1.5 rounded-lg">
+                            {{ Auth::user()->name }}
+                        </span>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50 transition">
-                                {{ t('btn_logout') }} ({{ Auth::user()->name }})
+                                {{ t('btn_logout') }}
                             </button>
                         </form>
                     @else
@@ -150,13 +145,33 @@
             </div>
         </div>
 
+        <!-- MENU MOBILE -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand-pale px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
             <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-navy hover:bg-brand-ice">{{ t('nav_home') }}</button>
             <button onclick="navigateTo('jobs'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_jobs') }}</button>
             <button onclick="navigateTo('companies'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_companies') }}</button>
-            <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_student') }}</button>
-            <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_company_panel') }}</button>
-            <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-ice">{{ t('nav_admin') }}</button>
+
+            @auth
+                @if(Auth::user()->role === 'candidate')
+                    <button onclick="navigateTo('candidate'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice">{{ t('nav_student') }}</button>
+                @endif
+                @if(Auth::user()->role === 'company')
+                    <button onclick="navigateTo('company'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice">{{ t('nav_company_panel') }}</button>
+                @endif
+                @if(Auth::user()->role === 'admin')
+                    <button onclick="navigateTo('admin'); toggleMobileMenu()" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice">{{ t('nav_admin') }}</button>
+                @endif
+
+                <form method="POST" action="{{ route('logout') }}" class="pt-2 border-t border-brand-pale">
+                    @csrf
+                    <button type="submit" class="block w-full text-start px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-600 hover:bg-rose-50">{{ t('btn_logout') }} ({{ Auth::user()->name }})</button>
+                </form>
+            @else
+                <div class="pt-2 border-t border-brand-pale flex gap-2">
+                    <button onclick="openAuthModal(); toggleMobileMenu()" class="w-1/2 py-2.5 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice">{{ t('btn_login') }}</button>
+                    <a href="{{ route('register') }}" class="w-1/2 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary text-center">{{ t('btn_register') }}</a>
+                </div>
+            @endauth
         </div>
     </header>
 
@@ -397,12 +412,19 @@
                                     </div>
 
                                     <div class="flex sm:flex-col justify-between items-end shrink-0 border-t sm:border-t-0 pt-4 sm:pt-0 border-brand-pale">
-                                        <form method="POST" action="{{ route('internships.save', $job->id) }}">
-                                            @csrf
-                                            <button type="submit" class="p-2.5 rounded-xl border {{ $isSaved ? 'bg-brand-ice border-brand-primary text-brand-primary' : 'bg-white border-brand-pale text-slate-400 hover:text-brand-primary' }} transition" title="Simpan Lowongan">
-                                                <i class="{{ $isSaved ? 'fa-solid' : 'fa-regular' }} fa-bookmark"></i>
+                                        @auth
+                                            <form method="POST" action="{{ route('internships.save', $job->id) }}">
+                                                @csrf
+                                                <button type="submit" class="p-2.5 rounded-xl border {{ $isSaved ? 'bg-brand-ice border-brand-primary text-brand-primary' : 'bg-white border-brand-pale text-slate-400 hover:text-brand-primary' }} transition" title="Simpan Lowongan">
+                                                    <i class="{{ $isSaved ? 'fa-solid' : 'fa-regular' }} fa-bookmark"></i>
+                                                </button>
+                                            </form>
+                                        @else
+                                            <button onclick="openAuthModal()" class="p-2.5 rounded-xl border bg-white border-brand-pale text-slate-400 hover:text-brand-primary transition" title="Login untuk menyimpan">
+                                                <i class="fa-regular fa-bookmark"></i>
                                             </button>
-                                        </form>
+                                        @endauth
+
                                         <div class="text-end">
                                             <p class="text-[11px] text-slate-400 mb-2">Tenggat: {{ $job->deadline }}</p>
                                             <button onclick="openJobDetailModal({{ $job->id }})" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow transition">
@@ -452,306 +474,318 @@
             </div>
         </section>
 
-        <!-- HALAMAN 4: DASHBOARD MAHASISWA -->
-        <section id="page-candidate" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-2xl blue-gradient-card text-white font-display font-bold text-2xl flex items-center justify-center">
-                            {{ strtoupper(substr($student->name ?? 'AZ', 0, 2)) }}
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h1 class="font-display font-bold text-xl sm:text-2xl text-brand-navy">{{ $student->name ?? 'Mahasiswa' }}</h1>
-                                <span class="px-2.5 py-0.5 rounded-full bg-brand-ice text-brand-primary text-xs font-semibold">Mahasiswa Aktif</span>
+        <!-- HALAMAN 4: DASHBOARD MAHASISWA (HANYA TAMPIL JIKA LOGIN SEBAGAI CANDIDATE) -->
+        @auth
+            @if(Auth::user()->role === 'candidate')
+                <section id="page-candidate" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl blue-gradient-card text-white font-display font-bold text-2xl flex items-center justify-center">
+                                    {{ strtoupper(substr($student->name ?? 'AZ', 0, 2)) }}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h1 class="font-display font-bold text-xl sm:text-2xl text-brand-navy">{{ $student->name ?? 'Mahasiswa' }}</h1>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-brand-ice text-brand-primary text-xs font-semibold">Mahasiswa Aktif</span>
+                                    </div>
+                                    <p class="text-sm text-slate-600 mt-0.5">
+                                        {{ $candidateProfile->major ?? '-' }} • Semester {{ $candidateProfile->semester ?? '-' }} • IPK {{ $candidateProfile->gpa ?? '-' }}
+                                    </p>
+                                </div>
                             </div>
-                            <p class="text-sm text-slate-600 mt-0.5">
-                                {{ $candidateProfile->major ?? '-' }} • Semester {{ $candidateProfile->semester ?? '-' }} • IPK {{ $candidateProfile->gpa ?? '-' }}
-                            </p>
-                        </div>
-                    </div>
-                    <button onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
-                        <i class="fa-solid fa-plus mx-1"></i> {{ t('nav_jobs') }}
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
-                        <p class="text-xs text-slate-500 font-medium">Total Lamaran Terkirim</p>
-                        <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">{{ $candidateApplications->count() }}</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
-                        <p class="text-xs text-slate-500 font-medium">Sedang Direview HRD</p>
-                        <p class="font-display font-extrabold text-2xl text-brand-primary mt-1">{{ $candidateApplications->where('status', 'reviewed')->count() }}</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
-                        <p class="text-xs text-slate-500 font-medium">Tahap Interview</p>
-                        <p class="font-display font-extrabold text-2xl text-amber-500 mt-1">{{ $candidateApplications->where('status', 'interview')->count() }}</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
-                        <p class="text-xs text-slate-500 font-medium">Lowongan Tersimpan</p>
-                        <p class="font-display font-extrabold text-2xl text-brand-azure mt-1">{{ count($savedJobIds) }}</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap gap-2 mb-6 border-b border-brand-pale pb-3">
-                    <button onclick="switchCandidateTab('applications')" id="tab-btn-applications" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-primary text-white transition">Status Lamaran Saya</button>
-                    <button onclick="switchCandidateTab('saved')" id="tab-btn-saved" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Lowongan Tersimpan</button>
-                    <button onclick="switchCandidateTab('profile')" id="tab-btn-profile" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Edit Profil & CV</button>
-                </div>
-
-                <div id="cand-tab-applications" class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-start border-collapse">
-                            <thead>
-                                <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
-                                    <th class="py-4 px-6 font-bold">Posisi & Perusahaan</th>
-                                    <th class="py-4 px-6 font-bold">Tanggal Lamar</th>
-                                    <th class="py-4 px-6 font-bold">Status Seleksi</th>
-                                    <th class="py-4 px-6 font-bold">Catatan Rekruter</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-brand-pale/60 text-sm">
-                                @forelse($candidateApplications as $app)
-                                    <tr class="hover:bg-brand-frost/70 transition">
-                                        <td class="py-4 px-6">
-                                            <p class="font-bold text-brand-navy">{{ $app->internship->title }}</p>
-                                            <p class="text-xs text-slate-500">{{ $app->internship->company->name }}</p>
-                                        </td>
-                                        <td class="py-4 px-6 text-xs text-slate-600">{{ $app->created_at->format('d M Y') }}</td>
-                                        <td class="py-4 px-6">
-                                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-ice text-brand-primary uppercase">{{ $app->status }}</span>
-                                        </td>
-                                        <td class="py-4 px-6 text-xs text-slate-600 max-w-xs">{{ $app->recruiter_notes }}</td>
-                                    </tr>
-                                @empty
-                                    <tr><td colspan="4" class="py-8 text-center text-slate-500">Belum ada lamaran terkirim.</td></tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="cand-tab-saved" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
-                    @forelse($internships->whereIn('id', $savedJobIds) as $saved)
-                        <div class="bg-white p-5 rounded-2xl border border-brand-pale flex items-center justify-between gap-4">
-                            <div>
-                                <h4 class="font-bold text-sm text-brand-navy">{{ $saved->title }}</h4>
-                                <p class="text-xs text-slate-500">{{ $saved->company->name }} • {{ $saved->city }}</p>
-                            </div>
-                            <button onclick="openJobDetailModal({{ $saved->id }})" class="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold">Lamar</button>
-                        </div>
-                    @empty
-                        <p class="text-sm text-slate-500 col-span-2 bg-white p-6 rounded-2xl border border-brand-pale">Belum ada lowongan yang disimpan.</p>
-                    @endforelse
-                </div>
-
-                <div id="cand-tab-profile" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale">
-                    <h2 class="font-display font-bold text-lg text-brand-navy mb-6">Lengkapi Profil Akademik & CV</h2>
-                    <form method="POST" action="{{ route('candidate.profile.update') }}" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        @csrf
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-navy mb-1.5">Nama Lengkap</label>
-                            <input name="name" type="text" value="{{ $student->name ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-navy mb-1.5">Universitas / Perguruan Tinggi</label>
-                            <input name="university" type="text" value="{{ $candidateProfile->university ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-navy mb-1.5">Program Studi / Jurusan</label>
-                            <input name="major" type="text" value="{{ $candidateProfile->major ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-navy mb-1.5">Semester</label>
-                                <input name="semester" type="number" value="{{ $candidateProfile->semester ?? 6 }}" min="1" max="14" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-brand-navy mb-1.5">IPK Terakhir</label>
-                                <input name="gpa" type="text" value="{{ $candidateProfile->gpa ?? '3.85' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-navy mb-1.5">Tautan Portofolio / GitHub</label>
-                            <input name="portfolio_url" type="url" value="{{ $candidateProfile->portfolio_url ?? '' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-brand-navy mb-1.5">Unggah File CV (PDF Maks. 2MB)</label>
-                            <input name="cv_file" type="file" accept=".pdf" class="w-full px-3 py-2 rounded-xl bg-brand-frost border border-brand-pale text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-primary file:text-white file:font-semibold">
-                            @if($candidateProfile?->cv_path)
-                                <a href="{{ asset('storage/' . $candidateProfile->cv_path) }}" target="_blank" class="inline-block mt-1.5 text-xs text-brand-primary font-semibold hover:underline">
-                                    <i class="fa-solid fa-file-pdf mx-1"></i>Lihat CV Tersimpan
-                                </a>
-                            @endif
-                        </div>
-                        <div class="md:col-span-2 flex justify-end pt-2">
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
-                                Simpan Perubahan Profil
+                            <button onclick="navigateTo('jobs')" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-sm font-semibold shadow-blue-glow transition">
+                                <i class="fa-solid fa-plus mx-1"></i> {{ t('nav_jobs') }}
                             </button>
                         </div>
-                    </form>
-                </div>
-            </div>
-        </section>
 
-        <!-- HALAMAN 5: DASHBOARD PERUSAHAAN -->
-        <section id="page-company" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Dashboard Rekruter</h1>
-                            <span class="px-2.5 py-0.5 rounded-full bg-brand-primary text-white text-xs font-semibold"><i class="fa-solid fa-circle-check mx-1"></i>Terverifikasi</span>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                <p class="text-xs text-slate-500 font-medium">Total Lamaran Terkirim</p>
+                                <p class="font-display font-extrabold text-2xl text-brand-navy mt-1">{{ $candidateApplications->count() }}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                <p class="text-xs text-slate-500 font-medium">Sedang Direview HRD</p>
+                                <p class="font-display font-extrabold text-2xl text-brand-primary mt-1">{{ $candidateApplications->where('status', 'reviewed')->count() }}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                <p class="text-xs text-slate-500 font-medium">Tahap Interview</p>
+                                <p class="font-display font-extrabold text-2xl text-amber-500 mt-1">{{ $candidateApplications->where('status', 'interview')->count() }}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-2xl border border-brand-pale shadow-sm">
+                                <p class="text-xs text-slate-500 font-medium">Lowongan Tersimpan</p>
+                                <p class="font-display font-extrabold text-2xl text-brand-azure mt-1">{{ count($savedJobIds) }}</p>
+                            </div>
                         </div>
-                        <p class="text-slate-600 text-sm mt-1">{{ $myCompany->name ?? 'Perusahaan Mitra' }} • Kelola lowongan & seleksi kandidat magang.</p>
-                    </div>
-                    <button onclick="openNewJobModal()" class="px-5 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center gap-2 self-start">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Buat Lowongan Baru</span>
-                    </button>
-                </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-                    <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">Lowongan Aktif</p>
-                            <p class="font-display font-extrabold text-3xl text-brand-navy mt-1">{{ $myCompany ? $myCompany->internships->count() : 0 }}</p>
+                        <div class="flex flex-wrap gap-2 mb-6 border-b border-brand-pale pb-3">
+                            <button onclick="switchCandidateTab('applications')" id="tab-btn-applications" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-primary text-white transition">Status Lamaran Saya</button>
+                            <button onclick="switchCandidateTab('saved')" id="tab-btn-saved" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Lowongan Tersimpan</button>
+                            <button onclick="switchCandidateTab('profile')" id="tab-btn-profile" class="cand-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 hover:bg-brand-ice transition">Edit Profil & CV</button>
                         </div>
-                        <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-primary flex items-center justify-center text-xl"><i class="fa-solid fa-briefcase"></i></div>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">Total Pelamar Masuk</p>
-                            <p class="font-display font-extrabold text-3xl text-brand-azure mt-1">{{ $companyApplicants->count() }}</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-azure flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
-                    </div>
-                    <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
-                        <div>
-                            <p class="text-xs text-slate-500 font-medium">Kandidat Lolos / Accepted</p>
-                            <p class="font-display font-extrabold text-3xl text-emerald-600 mt-1">{{ $companyApplicants->where('status', 'accepted')->count() }}</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
-                    </div>
-                </div>
 
-                <div class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
-                    <div class="p-6 border-b border-brand-pale">
-                        <h2 class="font-display font-bold text-lg text-brand-navy">Manajemen Pelamar Masuk</h2>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-start border-collapse">
-                            <thead>
-                                <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
-                                    <th class="py-4 px-6 font-bold">Nama Kandidat & Kampus</th>
-                                    <th class="py-4 px-6 font-bold">Posisi Dilamar</th>
-                                    <th class="py-4 px-6 font-bold">IPK & CV</th>
-                                    <th class="py-4 px-6 font-bold">Status Saat Ini</th>
-                                    <th class="py-4 px-6 font-bold">Ubah Status Seleksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-brand-pale/60 text-sm">
-                                @forelse($companyApplicants as $candApp)
-                                    <tr class="hover:bg-brand-frost/70 transition">
-                                        <td class="py-4 px-6">
-                                            <p class="font-bold text-brand-navy">{{ $candApp->user->name }}</p>
-                                            <p class="text-xs text-slate-500">{{ $candApp->user->candidateProfile->university ?? '-' }} — {{ $candApp->user->candidateProfile->major ?? '-' }}</p>
-                                        </td>
-                                        <td class="py-4 px-6 text-xs font-semibold text-brand-darkBlue">{{ $candApp->internship->title }}</td>
-                                        <td class="py-4 px-6">
-                                            <span class="text-xs font-bold text-brand-navy mx-2">IPK {{ $candApp->user->candidateProfile->gpa ?? '-' }}</span>
-                                            @if($candApp->user->candidateProfile?->cv_path)
-                                                <a href="{{ asset('storage/' . $candApp->user->candidateProfile->cv_path) }}" target="_blank" class="text-xs text-brand-primary hover:underline">
-                                                    <i class="fa-solid fa-file-arrow-down mx-1"></i>CV PDF
-                                                </a>
-                                            @endif
-                                        </td>
-                                        <td class="py-4 px-6">
-                                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-ice text-brand-primary uppercase">{{ $candApp->status }}</span>
-                                        </td>
-                                        <td class="py-4 px-6">
-                                            <form method="POST" action="{{ route('company.applications.status', $candApp->id) }}">
-                                                @csrf
-                                                @method('PATCH')
-                                                <select name="status" onchange="this.form.submit()" class="px-3 py-1.5 rounded-xl bg-brand-frost border border-brand-pale text-xs font-semibold text-brand-navy">
-                                                    @foreach(['pending', 'reviewed', 'interview', 'accepted', 'rejected'] as $st)
-                                                        <option value="{{ $st }}" {{ $candApp->status === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr><td colspan="5" class="py-8 text-center text-slate-500">Belum ada pelamar masuk.</td></tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- HALAMAN 6: PANEL ADMIN -->
-        <section id="page-admin" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-8">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-navy text-white font-semibold text-xs mb-2">Super Admin Panel</span>
-                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Moderasi Perusahaan & Master Data</h1>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <div class="lg:col-span-8 bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
-                        <div class="p-6 border-b border-brand-pale">
-                            <h2 class="font-display font-bold text-lg text-brand-navy">Daftar Verifikasi Perusahaan</h2>
+                        <div id="cand-tab-applications" class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-start border-collapse">
+                                    <thead>
+                                        <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
+                                            <th class="py-4 px-6 font-bold">Posisi & Perusahaan</th>
+                                            <th class="py-4 px-6 font-bold">Tanggal Lamar</th>
+                                            <th class="py-4 px-6 font-bold">Status Seleksi</th>
+                                            <th class="py-4 px-6 font-bold">Catatan Rekruter</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-brand-pale/60 text-sm">
+                                        @forelse($candidateApplications as $app)
+                                            <tr class="hover:bg-brand-frost/70 transition">
+                                                <td class="py-4 px-6">
+                                                    <p class="font-bold text-brand-navy">{{ $app->internship->title }}</p>
+                                                    <p class="text-xs text-slate-500">{{ $app->internship->company->name }}</p>
+                                                </td>
+                                                <td class="py-4 px-6 text-xs text-slate-600">{{ $app->created_at->format('d M Y') }}</td>
+                                                <td class="py-4 px-6">
+                                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-ice text-brand-primary uppercase">{{ $app->status }}</span>
+                                                </td>
+                                                <td class="py-4 px-6 text-xs text-slate-600 max-w-xs">{{ $app->recruiter_notes }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr><td colspan="4" class="py-8 text-center text-slate-500">Belum ada lamaran terkirim.</td></tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
-                        <div class="divide-y divide-brand-pale/70">
-                            @foreach($pendingCompanies as $comp)
-                                <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                        <div id="cand-tab-saved" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                            @forelse($internships->whereIn('id', $savedJobIds) as $saved)
+                                <div class="bg-white p-5 rounded-2xl border border-brand-pale flex items-center justify-between gap-4">
                                     <div>
-                                        <div class="flex items-center gap-2">
-                                            <h3 class="font-bold text-base text-brand-navy">{{ $comp->name }}</h3>
-                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $comp->status === 'verified' ? 'bg-emerald-100 text-emerald-700' : ($comp->status === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700') }}">
-                                                {{ ucfirst($comp->status) }}
-                                            </span>
-                                        </div>
-                                        <p class="text-xs text-slate-500 mt-1">Industri: {{ $comp->industry }} • Kota: {{ $comp->city }} • NPWP: {{ $comp->npwp }}</p>
+                                        <h4 class="font-bold text-sm text-brand-navy">{{ $saved->title }}</h4>
+                                        <p class="text-xs text-slate-500">{{ $saved->company->name }} • {{ $saved->city }}</p>
                                     </div>
-                                    <div class="flex items-center gap-2">
-                                        <form method="POST" action="{{ route('admin.companies.verify', $comp->id) }}">
-                                            @csrf @method('PATCH')
-                                            <input type="hidden" name="status" value="verified">
-                                            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold transition">Setujui</button>
-                                        </form>
-                                        <form method="POST" action="{{ route('admin.companies.verify', $comp->id) }}">
-                                            @csrf @method('PATCH')
-                                            <input type="hidden" name="status" value="rejected">
-                                            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">Tolak</button>
-                                        </form>
+                                    <button onclick="openJobDetailModal({{ $saved->id }})" class="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold">Lamar</button>
+                                </div>
+                            @empty
+                                <p class="text-sm text-slate-500 col-span-2 bg-white p-6 rounded-2xl border border-brand-pale">Belum ada lowongan yang disimpan.</p>
+                            @endforelse
+                        </div>
+
+                        <div id="cand-tab-profile" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale">
+                            <h2 class="font-display font-bold text-lg text-brand-navy mb-6">Lengkapi Profil Akademik & CV</h2>
+                            <form method="POST" action="{{ route('candidate.profile.update') }}" enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                @csrf
+                                <div>
+                                    <label class="block text-xs font-semibold text-brand-navy mb-1.5">Nama Lengkap</label>
+                                    <input name="name" type="text" value="{{ $student->name ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-brand-navy mb-1.5">Universitas / Perguruan Tinggi</label>
+                                    <input name="university" type="text" value="{{ $candidateProfile->university ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-brand-navy mb-1.5">Program Studi / Jurusan</label>
+                                    <input name="major" type="text" value="{{ $candidateProfile->major ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-brand-navy mb-1.5">Semester</label>
+                                        <input name="semester" type="number" value="{{ $candidateProfile->semester ?? 6 }}" min="1" max="14" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-brand-navy mb-1.5">IPK Terakhir</label>
+                                        <input name="gpa" type="text" value="{{ $candidateProfile->gpa ?? '3.85' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
                                     </div>
                                 </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-4 space-y-6">
-                        <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale">
-                            <h3 class="font-display font-bold text-base text-brand-navy mb-4">Master Kategori Lowongan</h3>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                @foreach($categories as $cat)
-                                    <span class="px-3 py-1.5 rounded-xl bg-brand-ice text-brand-primary text-xs font-semibold">{{ $cat->name }}</span>
-                                @endforeach
-                            </div>
-                            <form method="POST" action="{{ route('admin.categories.store') }}" class="flex gap-2">
-                                @csrf
-                                <input name="name" type="text" placeholder="Tambah kategori..." required class="flex-grow px-3.5 py-2 rounded-xl bg-brand-frost border border-brand-pale text-xs">
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold hover:bg-brand-azure transition">Tambah</button>
+                                <div>
+                                    <label class="block text-xs font-semibold text-brand-navy mb-1.5">Tautan Portofolio / GitHub</label>
+                                    <input name="portfolio_url" type="url" value="{{ $candidateProfile->portfolio_url ?? '' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-brand-navy mb-1.5">Unggah File CV (PDF Maks. 2MB)</label>
+                                    <input name="cv_file" type="file" accept=".pdf" class="w-full px-3 py-2 rounded-xl bg-brand-frost border border-brand-pale text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-brand-primary file:text-white file:font-semibold">
+                                    @if($candidateProfile?->cv_path)
+                                        <a href="{{ asset('storage/' . $candidateProfile->cv_path) }}" target="_blank" class="inline-block mt-1.5 text-xs text-brand-primary font-semibold hover:underline">
+                                            <i class="fa-solid fa-file-pdf mx-1"></i>Lihat CV Tersimpan
+                                        </a>
+                                    @endif
+                                </div>
+                                <div class="md:col-span-2 flex justify-end pt-2">
+                                    <button type="submit" class="px-6 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">
+                                        Simpan Perubahan Profil
+                                    </button>
+                                </div>
                             </form>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
+                </section>
+            @endif
+        @endauth
+
+        <!-- HALAMAN 5: DASHBOARD PERUSAHAAN (HANYA TAMPIL JIKA LOGIN SEBAGAI COMPANY) -->
+        @auth
+            @if(Auth::user()->role === 'company')
+                <section id="page-company" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Dashboard Rekruter</h1>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-brand-primary text-white text-xs font-semibold"><i class="fa-solid fa-circle-check mx-1"></i>Terverifikasi</span>
+                                </div>
+                                <p class="text-slate-600 text-sm mt-1">{{ $myCompany->name ?? 'Perusahaan Mitra' }} • Kelola lowongan & seleksi kandidat magang.</p>
+                            </div>
+                            <button onclick="openNewJobModal()" class="px-5 py-3 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition flex items-center gap-2 self-start">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Buat Lowongan Baru</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Lowongan Aktif</p>
+                                    <p class="font-display font-extrabold text-3xl text-brand-navy mt-1">{{ $myCompany ? $myCompany->internships->count() : 0 }}</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-primary flex items-center justify-center text-xl"><i class="fa-solid fa-briefcase"></i></div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Total Pelamar Masuk</p>
+                                    <p class="font-display font-extrabold text-3xl text-brand-azure mt-1">{{ $companyApplicants->count() }}</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-brand-ice text-brand-azure flex items-center justify-center text-xl"><i class="fa-solid fa-users"></i></div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-brand-pale shadow-sm flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-slate-500 font-medium">Kandidat Lolos / Accepted</p>
+                                    <p class="font-display font-extrabold text-3xl text-emerald-600 mt-1">{{ $companyApplicants->where('status', 'accepted')->count() }}</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
+                            <div class="p-6 border-b border-brand-pale">
+                                <h2 class="font-display font-bold text-lg text-brand-navy">Manajemen Pelamar Masuk</h2>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-start border-collapse">
+                                    <thead>
+                                        <tr class="bg-brand-ice/70 text-brand-navy text-xs uppercase tracking-wider border-b border-brand-pale">
+                                            <th class="py-4 px-6 font-bold">Nama Kandidat & Kampus</th>
+                                            <th class="py-4 px-6 font-bold">Posisi Dilamar</th>
+                                            <th class="py-4 px-6 font-bold">IPK & CV</th>
+                                            <th class="py-4 px-6 font-bold">Status Saat Ini</th>
+                                            <th class="py-4 px-6 font-bold">Ubah Status Seleksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-brand-pale/60 text-sm">
+                                        @forelse($companyApplicants as $candApp)
+                                            <tr class="hover:bg-brand-frost/70 transition">
+                                                <td class="py-4 px-6">
+                                                    <p class="font-bold text-brand-navy">{{ $candApp->user->name }}</p>
+                                                    <p class="text-xs text-slate-500">{{ $candApp->user->candidateProfile->university ?? '-' }} — {{ $candApp->user->candidateProfile->major ?? '-' }}</p>
+                                                </td>
+                                                <td class="py-4 px-6 text-xs font-semibold text-brand-darkBlue">{{ $candApp->internship->title }}</td>
+                                                <td class="py-4 px-6">
+                                                    <span class="text-xs font-bold text-brand-navy mx-2">IPK {{ $candApp->user->candidateProfile->gpa ?? '-' }}</span>
+                                                    @if($candApp->user->candidateProfile?->cv_path)
+                                                        <a href="{{ asset('storage/' . $candApp->user->candidateProfile->cv_path) }}" target="_blank" class="text-xs text-brand-primary hover:underline">
+                                                            <i class="fa-solid fa-file-arrow-down mx-1"></i>CV PDF
+                                                        </a>
+                                                    @endif
+                                                </td>
+                                                <td class="py-4 px-6">
+                                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-ice text-brand-primary uppercase">{{ $candApp->status }}</span>
+                                                </td>
+                                                <td class="py-4 px-6">
+                                                    <form method="POST" action="{{ route('company.applications.status', $candApp->id) }}">
+                                                        @csrf
+                                                        @method('PATCH')
+                                                        <select name="status" onchange="this.form.submit()" class="px-3 py-1.5 rounded-xl bg-brand-frost border border-brand-pale text-xs font-semibold text-brand-navy">
+                                                            @foreach(['pending', 'reviewed', 'interview', 'accepted', 'rejected'] as $st)
+                                                                <option value="{{ $st }}" {{ $candApp->status === $st ? 'selected' : '' }}>{{ ucfirst($st) }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr><td colspan="5" class="py-8 text-center text-slate-500">Belum ada pelamar masuk.</td></tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            @endif
+        @endauth
+
+        <!-- HALAMAN 6: PANEL ADMIN (HANYA TAMPIL JIKA LOGIN SEBAGAI ADMIN) -->
+        @auth
+            @if(Auth::user()->role === 'admin')
+                <section id="page-admin" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="mb-8">
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-navy text-white font-semibold text-xs mb-2">Super Admin Panel</span>
+                            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy">Moderasi Perusahaan & Master Data</h1>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div class="lg:col-span-8 bg-white rounded-2xl shadow-card border border-brand-pale overflow-hidden">
+                                <div class="p-6 border-b border-brand-pale">
+                                    <h2 class="font-display font-bold text-lg text-brand-navy">Daftar Verifikasi Perusahaan</h2>
+                                </div>
+                                <div class="divide-y divide-brand-pale/70">
+                                    @foreach($pendingCompanies as $comp)
+                                        <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <h3 class="font-bold text-base text-brand-navy">{{ $comp->name }}</h3>
+                                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $comp->status === 'verified' ? 'bg-emerald-100 text-emerald-700' : ($comp->status === 'rejected' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700') }}">
+                                                        {{ ucfirst($comp->status) }}
+                                                    </span>
+                                                </div>
+                                                <p class="text-xs text-slate-500 mt-1">Industri: {{ $comp->industry }} • Kota: {{ $comp->city }} • NPWP: {{ $comp->npwp }}</p>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <form method="POST" action="{{ route('admin.companies.verify', $comp->id) }}">
+                                                    @csrf @method('PATCH')
+                                                    <input type="hidden" name="status" value="verified">
+                                                    <button type="submit" class="px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold transition">Setujui</button>
+                                                </form>
+                                                <form method="POST" action="{{ route('admin.companies.verify', $comp->id) }}">
+                                                    @csrf @method('PATCH')
+                                                    <input type="hidden" name="status" value="rejected">
+                                                    <button type="submit" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">Tolak</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-4 space-y-6">
+                                <div class="bg-white rounded-2xl p-6 shadow-card border border-brand-pale">
+                                    <h3 class="font-display font-bold text-base text-brand-navy mb-4">Master Kategori Lowongan</h3>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        @foreach($categories as $cat)
+                                            <span class="px-3 py-1.5 rounded-xl bg-brand-ice text-brand-primary text-xs font-semibold">{{ $cat->name }}</span>
+                                        @endforeach
+                                    </div>
+                                    <form method="POST" action="{{ route('admin.categories.store') }}" class="flex gap-2">
+                                        @csrf
+                                        <input name="name" type="text" placeholder="Tambah kategori..." required class="flex-grow px-3.5 py-2 rounded-xl bg-brand-frost border border-brand-pale text-xs">
+                                        <button type="submit" class="px-4 py-2 rounded-xl bg-brand-primary text-white text-xs font-semibold hover:bg-brand-azure transition">Tambah</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            @endif
+        @endauth
 
     </main>
 
@@ -856,7 +890,7 @@
         </div>
     </div>
 
-    <!-- MODAL 3: LOGIN CEPAT -->
+    <!-- MODAL 3: LOGIN -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative">
             <button onclick="closeModal('auth-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-frost hover:bg-brand-ice text-brand-navy flex items-center justify-center transition">
@@ -864,23 +898,23 @@
             </button>
             <div class="text-center mb-6">
                 <h2 class="font-display font-bold text-xl text-brand-navy">{{ t('btn_login') }} — Magang.id</h2>
-                <p class="text-xs text-slate-500 mt-1">Pilih akun demo atau gunakan form login</p>
+                <p class="text-xs text-slate-500 mt-1">Pilih akun untuk masuk ke portal sesuai peran</p>
             </div>
             <div class="space-y-3">
                 <a href="{{ route('role.switch', 'candidate') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-primary bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>{{ t('nav_student') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>Masuk sebagai {{ t('nav_student') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-primary"></i>
                 </a>
                 <a href="{{ route('role.switch', 'company') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-azure bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>{{ t('nav_company_panel') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>Masuk sebagai {{ t('nav_company_panel') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-azure"></i>
                 </a>
                 <a href="{{ route('role.switch', 'admin') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-navy bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>{{ t('nav_admin') }}</span>
+                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>Masuk sebagai {{ t('nav_admin') }}</span>
                     <i class="fa-solid fa-chevron-right text-xs text-brand-navy"></i>
                 </a>
                 <div class="pt-2 text-center">
-                    <a href="{{ route('login') }}" class="text-xs font-semibold text-brand-primary hover:underline">Gunakan Halaman Login Email & Password</a>
+                    <a href="{{ route('login') }}" class="text-xs font-semibold text-brand-primary hover:underline">Login dengan Email & Password</a>
                 </div>
             </div>
         </div>
@@ -889,15 +923,16 @@
     <!-- JAVASCRIPT -->
     <script>
         const internshipsJson = @json($internships);
+        const isLoggedIn = @json(Auth::check());
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         function navigateTo(pageId) {
-            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
             const target = document.getElementById(`page-${pageId}`);
-            if (target) {
-                target.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            if (!target) return;
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            target.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             document.querySelectorAll('.nav-link').forEach(link => {
                 if (link.dataset.nav === pageId) {
@@ -971,6 +1006,26 @@
             const job = internshipsJson.find(j => j.id === jobId);
             if (!job) return;
 
+            const applySection = isLoggedIn ? `
+                <form method="POST" action="/internships/${job.id}/apply" class="pt-4 border-t border-brand-pale space-y-3">
+                    <input type="hidden" name="_token" value="${csrfToken}">
+                    <h4 class="font-display font-bold text-sm text-brand-navy">Formulir Lamar Cepat</h4>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Surat Pengantar Singkat (Cover Letter)</label>
+                        <textarea name="cover_letter" rows="3" required placeholder="Jelaskan secara singkat mengapa kamu cocok untuk posisi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-xs"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal('job-detail-modal')" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-brand-frost">Tutup</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow">Kirim Lamaran Sekarang</button>
+                    </div>
+                </form>
+            ` : `
+                <div class="pt-4 border-t border-brand-pale flex flex-col sm:flex-row items-center justify-between gap-3 bg-brand-frost p-4 rounded-2xl">
+                    <p class="text-xs text-slate-600">Silakan masuk sebagai Mahasiswa untuk melamar posisi ini.</p>
+                    <button type="button" onclick="closeModal('job-detail-modal'); openAuthModal();" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow whitespace-nowrap">Masuk untuk Lamar</button>
+                </div>
+            `;
+
             document.getElementById('job-modal-content').innerHTML = `
                 <div class="space-y-5">
                     <div>
@@ -985,19 +1040,7 @@
                     </div>
                     <div><h4 class="font-bold text-sm text-brand-navy mb-1">Deskripsi Pekerjaan</h4><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${job.description}</p></div>
                     <div><h4 class="font-bold text-sm text-brand-navy mb-1">Kualifikasi Kandidat</h4><p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${job.requirements}</p></div>
-
-                    <form method="POST" action="/internships/${job.id}/apply" class="pt-4 border-t border-brand-pale space-y-3">
-                        <input type="hidden" name="_token" value="${csrfToken}">
-                        <h4 class="font-display font-bold text-sm text-brand-navy">Formulir Lamar Cepat</h4>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Surat Pengantar Singkat (Cover Letter)</label>
-                            <textarea name="cover_letter" rows="3" required placeholder="Jelaskan secara singkat mengapa kamu cocok untuk posisi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-xs"></textarea>
-                        </div>
-                        <div class="flex justify-end gap-2 pt-2">
-                            <button type="button" onclick="closeModal('job-detail-modal')" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-brand-frost">Tutup</button>
-                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow">Kirim Lamaran Sekarang</button>
-                        </div>
-                    </form>
+                    ${applySection}
                 </div>
             `;
             document.getElementById('job-detail-modal').classList.remove('hidden');
