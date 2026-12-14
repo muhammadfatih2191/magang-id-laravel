@@ -370,7 +370,7 @@
                 </div>
             </div>
 
-            <!-- KATEGORI UNGGULAN -->
+            <!-- KATEGORI UNGGULAN (TERJEMAHAN LENGKAP) -->
             <div class="py-16 md:py-24 soft-gradient-bg border-y border-brand-pale/60">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
@@ -382,11 +382,11 @@
                         <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="0">
                             <div>
                                 <div class="h-44 rounded-xl blue-gradient-card p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
-                                    <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">IT & Software</span>
-                                    <div><i class="fa-solid fa-laptop-code text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">Software & Web Engineering</p></div>
+                                    <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">{{ t('cat1_badge') }}</span>
+                                    <div><i class="fa-solid fa-laptop-code text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">{{ t('cat1_banner') }}</p></div>
                                 </div>
-                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Fullstack & Backend Developer</h3>
-                                <p class="text-slate-600 text-sm mb-6">Bangun aplikasi web berskala industri menggunakan Laravel, React, dan cloud modern.</p>
+                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">{{ t('cat1_title') }}</h3>
+                                <p class="text-slate-600 text-sm mb-6">{{ t('cat1_desc') }}</p>
                             </div>
                             <button onclick="quickFilterCategory('IT & Software')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
@@ -394,11 +394,11 @@
                         <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="120">
                             <div>
                                 <div class="h-44 rounded-xl bg-gradient-to-br from-brand-azure via-brand-sky to-brand-soft p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
-                                    <span class="self-start px-3 py-1 rounded-full bg-brand-navy/25 text-xs font-semibold">Desain & Kreatif</span>
-                                    <div><i class="fa-solid fa-layer-group text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">UI/UX & Product Design</p></div>
+                                    <span class="self-start px-3 py-1 rounded-full bg-brand-navy/25 text-xs font-semibold">{{ t('cat2_badge') }}</span>
+                                    <div><i class="fa-solid fa-layer-group text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">{{ t('cat2_banner') }}</p></div>
                                 </div>
-                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Product Designer & Researcher</h3>
-                                <p class="text-slate-600 text-sm mb-6">Rancang pengalaman pengguna yang intuitif mulai dari wireframing hingga design system di Figma.</p>
+                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">{{ t('cat2_title') }}</h3>
+                                <p class="text-slate-600 text-sm mb-6">{{ t('cat2_desc') }}</p>
                             </div>
                             <button onclick="quickFilterCategory('Desain & Kreatif')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
@@ -406,11 +406,11 @@
                         <div class="card-hover bg-white rounded-2xl p-6 shadow-card border border-brand-pale/80 flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="240">
                             <div>
                                 <div class="h-44 rounded-xl bg-gradient-to-br from-brand-navy via-brand-darkBlue to-brand-primary p-6 flex flex-col justify-between text-white mb-6 overflow-hidden relative">
-                                    <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">Data & AI</span>
-                                    <div><i class="fa-solid fa-chart-line text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">Data Science & Analytics</p></div>
+                                    <span class="self-start px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">{{ t('cat3_badge') }}</span>
+                                    <div><i class="fa-solid fa-chart-line text-3xl mb-2 group-hover:scale-110 transition-transform inline-block"></i><p class="font-display font-bold text-lg">{{ t('cat3_banner') }}</p></div>
                                 </div>
-                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">Data Analyst & BI Intern</h3>
-                                <p class="text-slate-600 text-sm mb-6">Olah data transaksi dan bangun dashboard insight bisnis untuk mendukung keputusan strategis.</p>
+                                <h3 class="font-display font-bold text-xl text-brand-navy mb-2">{{ t('cat3_title') }}</h3>
+                                <p class="text-slate-600 text-sm mb-6">{{ t('cat3_desc') }}</p>
                             </div>
                             <button onclick="quickFilterCategory('Data & AI')" class="btn-shimmer w-full py-3.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white font-semibold text-sm shadow-blue-glow transition">{{ t('btn_apply_now') }}</button>
                         </div>
