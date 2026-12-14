@@ -13,16 +13,13 @@ Route::get('/lang/{locale}', function (string $locale) {
     return back();
 })->name('language.switch');
 
-// Switch Role Demo (Dari Modal Login Cepat)
-Route::get('/switch-role/{role}', [MagangController::class, 'switchRole'])->name('role.switch');
-
-// Redirect otomatis setelah login/register standar menuju panel sesuai role
+// Redirect otomatis setelah login/register asli menuju dashboard sesuai role
 Route::get('/dashboard', function () {
     $role = auth()->user()->role ?? 'candidate';
     return redirect()->route('home', ['tab' => $role]);
 })->middleware('auth')->name('dashboard');
 
-// Aksi Khusus User yang Sudah Login
+// Aksi Khusus User yang Sudah Login Asli
 Route::middleware('auth')->group(function () {
     // Aksi Mahasiswa
     Route::post('/internships/{internship}/apply', [MagangController::class, 'applyJob'])->name('internships.apply');

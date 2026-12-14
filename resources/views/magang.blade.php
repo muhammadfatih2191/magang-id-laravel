@@ -75,7 +75,7 @@
     <!-- TOAST NOTIFICATION -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- NAVBAR UTAMA (Publik hanya melihat menu umum; menu panel muncul sesuai role yang login) -->
+    <!-- NAVBAR UTAMA -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-pale/70 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
@@ -95,7 +95,7 @@
                     <button onclick="navigateTo('jobs')" data-nav="jobs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_jobs') }}</button>
                     <button onclick="navigateTo('companies')" data-nav="companies" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">{{ t('nav_companies') }}</button>
 
-                    <!-- Menu Khusus Role Setelah Login -->
+                    <!-- Menu Khusus Role Setelah Login Asli -->
                     @auth
                         @if(Auth::user()->role === 'candidate')
                             <button onclick="navigateTo('candidate')" data-nav="candidate" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-brand-primary hover:bg-brand-frost transition">
@@ -129,9 +129,9 @@
                             </button>
                         </form>
                     @else
-                        <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
+                        <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl text-sm font-semibold text-brand-primary hover:bg-brand-ice transition">
                             {{ t('btn_login') }}
-                        </button>
+                        </a>
                         <a href="{{ route('register') }}" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary hover:bg-brand-azure shadow-blue-glow transition flex items-center gap-2">
                             <span>{{ t('btn_register') }}</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -168,7 +168,7 @@
                 </form>
             @else
                 <div class="pt-2 border-t border-brand-pale flex gap-2">
-                    <button onclick="openAuthModal(); toggleMobileMenu()" class="w-1/2 py-2.5 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice">{{ t('btn_login') }}</button>
+                    <a href="{{ route('login') }}" class="w-1/2 py-2.5 rounded-xl text-sm font-semibold text-brand-primary bg-brand-ice text-center">{{ t('btn_login') }}</a>
                     <a href="{{ route('register') }}" class="w-1/2 py-2.5 rounded-xl text-sm font-semibold text-white bg-brand-primary text-center">{{ t('btn_register') }}</a>
                 </div>
             @endauth
@@ -420,9 +420,9 @@
                                                 </button>
                                             </form>
                                         @else
-                                            <button onclick="openAuthModal()" class="p-2.5 rounded-xl border bg-white border-brand-pale text-slate-400 hover:text-brand-primary transition" title="Login untuk menyimpan">
+                                            <a href="{{ route('login') }}" class="p-2.5 rounded-xl border bg-white border-brand-pale text-slate-400 hover:text-brand-primary transition" title="Login untuk menyimpan">
                                                 <i class="fa-regular fa-bookmark"></i>
-                                            </button>
+                                            </a>
                                         @endauth
 
                                         <div class="text-end">
@@ -474,7 +474,7 @@
             </div>
         </section>
 
-        <!-- HALAMAN 4: DASHBOARD MAHASISWA (HANYA TAMPIL JIKA LOGIN SEBAGAI CANDIDATE) -->
+        <!-- HALAMAN 4: DASHBOARD MAHASISWA -->
         @auth
             @if(Auth::user()->role === 'candidate')
                 <section id="page-candidate" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
@@ -482,15 +482,15 @@
                         <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-brand-pale mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                             <div class="flex items-center gap-4">
                                 <div class="w-16 h-16 rounded-2xl blue-gradient-card text-white font-display font-bold text-2xl flex items-center justify-center">
-                                    {{ strtoupper(substr($student->name ?? 'AZ', 0, 2)) }}
+                                    {{ strtoupper(substr($student->name ?? 'MH', 0, 2)) }}
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        <h1 class="font-display font-bold text-xl sm:text-2xl text-brand-navy">{{ $student->name ?? 'Mahasiswa' }}</h1>
+                                        <h1 class="font-display font-bold text-xl sm:text-2xl text-brand-navy">{{ $student->name }}</h1>
                                         <span class="px-2.5 py-0.5 rounded-full bg-brand-ice text-brand-primary text-xs font-semibold">Mahasiswa Aktif</span>
                                     </div>
                                     <p class="text-sm text-slate-600 mt-0.5">
-                                        {{ $candidateProfile->major ?? '-' }} • Semester {{ $candidateProfile->semester ?? '-' }} • IPK {{ $candidateProfile->gpa ?? '-' }}
+                                        {{ $candidateProfile->major ?? 'Belum diisi' }} • Semester {{ $candidateProfile->semester ?? '-' }} • IPK {{ $candidateProfile->gpa ?? '-' }}
                                     </p>
                                 </div>
                             </div>
@@ -576,7 +576,7 @@
                                 @csrf
                                 <div>
                                     <label class="block text-xs font-semibold text-brand-navy mb-1.5">Nama Lengkap</label>
-                                    <input name="name" type="text" value="{{ $student->name ?? '' }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                    <input name="name" type="text" value="{{ $student->name }}" required class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-brand-navy mb-1.5">Universitas / Perguruan Tinggi</label>
@@ -593,7 +593,7 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-brand-navy mb-1.5">IPK Terakhir</label>
-                                        <input name="gpa" type="text" value="{{ $candidateProfile->gpa ?? '3.85' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
+                                        <input name="gpa" type="text" value="{{ $candidateProfile->gpa ?? '' }}" class="w-full px-4 py-2.5 rounded-xl bg-brand-frost border border-brand-pale text-sm">
                                     </div>
                                 </div>
                                 <div>
@@ -621,7 +621,7 @@
             @endif
         @endauth
 
-        <!-- HALAMAN 5: DASHBOARD PERUSAHAAN (HANYA TAMPIL JIKA LOGIN SEBAGAI COMPANY) -->
+        <!-- HALAMAN 5: DASHBOARD PERUSAHAAN -->
         @auth
             @if(Auth::user()->role === 'company')
                 <section id="page-company" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
@@ -722,7 +722,7 @@
             @endif
         @endauth
 
-        <!-- HALAMAN 6: PANEL ADMIN (HANYA TAMPIL JIKA LOGIN SEBAGAI ADMIN) -->
+        <!-- HALAMAN 6: PANEL ADMIN -->
         @auth
             @if(Auth::user()->role === 'admin')
                 <section id="page-admin" class="page-section hidden py-10 md:py-14 bg-brand-frost min-h-screen">
@@ -890,40 +890,11 @@
         </div>
     </div>
 
-    <!-- MODAL 3: LOGIN -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-brand-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-brand-pale relative">
-            <button onclick="closeModal('auth-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-frost hover:bg-brand-ice text-brand-navy flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="text-center mb-6">
-                <h2 class="font-display font-bold text-xl text-brand-navy">{{ t('btn_login') }} — Magang.id</h2>
-                <p class="text-xs text-slate-500 mt-1">Pilih akun untuk masuk ke portal sesuai peran</p>
-            </div>
-            <div class="space-y-3">
-                <a href="{{ route('role.switch', 'candidate') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-primary bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-user-graduate text-brand-primary mx-2"></i>Masuk sebagai {{ t('nav_student') }}</span>
-                    <i class="fa-solid fa-chevron-right text-xs text-brand-primary"></i>
-                </a>
-                <a href="{{ route('role.switch', 'company') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-azure bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-building text-brand-azure mx-2"></i>Masuk sebagai {{ t('nav_company_panel') }}</span>
-                    <i class="fa-solid fa-chevron-right text-xs text-brand-azure"></i>
-                </a>
-                <a href="{{ route('role.switch', 'admin') }}" class="w-full p-3.5 rounded-2xl border border-brand-pale hover:border-brand-navy bg-brand-frost flex items-center justify-between transition">
-                    <span class="font-bold text-sm text-brand-navy"><i class="fa-solid fa-shield-halved text-brand-navy mx-2"></i>Masuk sebagai {{ t('nav_admin') }}</span>
-                    <i class="fa-solid fa-chevron-right text-xs text-brand-navy"></i>
-                </a>
-                <div class="pt-2 text-center">
-                    <a href="{{ route('login') }}" class="text-xs font-semibold text-brand-primary hover:underline">Login dengan Email & Password</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- JAVASCRIPT -->
     <script>
         const internshipsJson = @json($internships);
         const isLoggedIn = @json(Auth::check());
+        const loginUrl = @json(route('login'));
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         function navigateTo(pageId) {
@@ -1021,8 +992,8 @@
                 </form>
             ` : `
                 <div class="pt-4 border-t border-brand-pale flex flex-col sm:flex-row items-center justify-between gap-3 bg-brand-frost p-4 rounded-2xl">
-                    <p class="text-xs text-slate-600">Silakan masuk sebagai Mahasiswa untuk melamar posisi ini.</p>
-                    <button type="button" onclick="closeModal('job-detail-modal'); openAuthModal();" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow whitespace-nowrap">Masuk untuk Lamar</button>
+                    <p class="text-xs text-slate-600">Silakan login sebagai Mahasiswa untuk melamar posisi ini.</p>
+                    <a href="${loginUrl}" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-azure text-white text-xs font-semibold shadow-blue-glow whitespace-nowrap">Masuk untuk Lamar</a>
                 </div>
             `;
 
@@ -1060,7 +1031,6 @@
         }
 
         function openNewJobModal() { document.getElementById('new-job-modal').classList.remove('hidden'); }
-        function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         function showToast(message, type = 'success') {

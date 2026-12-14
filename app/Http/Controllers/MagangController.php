@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\Internship;
 use App\Models\SavedJob;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -16,37 +15,43 @@ class MagangController extends Controller
 {
     public function index()
     {
+        $user = Auth::user();
+
         $internships = Internship::with('company')->latest()->get();
-        $companies = Company::withCount('internships')->where('status', 'verified')->get();
+        $companies = Company::where('status', 'verified')->withCount('internships')->get();
         $categories = Category::all();
 
-        // Data Mahasiswa (gunakan user login jika ada, atau akun demo mahasiswa@magang.id)
-        $student = Auth::check() && Auth::user()->role === 'candidate'
-            ? Auth::user()
-            : User::where('email', 'mahasiswa@magang.id')->first();
+        // Default kosong untuk pengunjung publik (belum login)
+        $student = null;
+        $candidateProfile = null;
+        $candidateApplications = collect();
+        $savedJobIds = [];
+        $myCompany = null;
+        $companyApplicants = collect();
+        $pendingCompanies = collect();
 
-        $candidateProfile = $student?->candidateProfile;
-        $candidateApplications = $student
-            ? Application::with('internship.company')->where('user_id', $student->id)->latest()->get()
-            : collect();
-        $savedJobIds = $student
-            ? SavedJob::where('user_id', $student->id)->pluck('internship_id')->toArray()
-            : [];
-
-        // Data Perusahaan (gunakan user login jika ada, atau akun demo perusahaan@magang.id)
-        $hrUser = Auth::check() && Auth::user()->role === 'company'
-            ? Auth::user()
-            : User::where('email', 'perusahaan@magang.id')->first();
-        $myCompany = $hrUser?->company;
-        $companyApplicants = $myCompany
-            ? Application::with(['user.candidateProfile', 'internship'])
-                ->whereHas('internship', fn($q) => $q->where('company_id', $myCompany->id))
-                ->latest()
-                ->get()
-            : collect();
-
-        // Data Admin
-        $pendingCompanies = Company::latest()->get();
+        // Data hanya dimuat jika user benar-benar login sesuai rolenya
+        if ($user) {
+            if ($user->role === 'candidate') {
+                $student = $user;
+                $candidateProfile = CandidateProfile::where('user_id', $user->id)->first();
+                $candidateApplications = Application::with('internship.company')
+                    ->where('user_id', $user->id)
+                    ->latest()
+                    ->get();
+                $savedJobIds = SavedJob::where('user_id', $user->id)->pluck('internship_id')->toArray();
+            } elseif ($user->role === 'company') {
+                $myCompany = Company::with('internships')->where('user_id', $user->id)->first();
+                if ($myCompany) {
+                    $companyApplicants = Application::with(['user.candidateProfile', 'internship'])
+                        ->whereHas('internship', fn ($q) => $q->where('company_id', $myCompany->id))
+                        ->latest()
+                        ->get();
+                }
+            } elseif ($user->role === 'admin') {
+                $pendingCompanies = Company::latest()->get();
+            }
+        }
 
         return view('magang', compact(
             'internships',
@@ -62,103 +67,78 @@ class MagangController extends Controller
         ));
     }
 
-    // Quick Login Simulasi / Role Switcher
-    public function switchRole(string $role)
-    {
-        $emailMap = [
-            'candidate' => 'mahasiswa@magang.id',
-            'company'   => 'perusahaan@magang.id',
-            'admin'     => 'admin@magang.id',
-        ];
-
-        if (isset($emailMap[$role])) {
-            $user = User::where('email', $emailMap[$role])->first();
-            if ($user) {
-                Auth::login($user);
-            }
-        }
-
-        return redirect()->route('home', ['tab' => $role])
-            ->with('success', 'Berhasil masuk sebagai ' . strtoupper($role));
-    }
-
-    // Mahasiswa: Lamar Lowongan
     public function applyJob(Request $request, Internship $internship)
     {
-        $request->validate([
-            'cover_letter' => 'required|string|max:2000',
-        ]);
+        $user = Auth::user();
+        if (!$user || $user->role !== 'candidate') {
+            return redirect()->route('login')->with('info', 'Silakan login sebagai mahasiswa untuk melamar.');
+        }
 
-        $student = Auth::check() && Auth::user()->role === 'candidate'
-            ? Auth::user()
-            : User::where('email', 'mahasiswa@magang.id')->first();
+        $request->validate(['cover_letter' => 'required|string|max:2000']);
 
-        $exists = Application::where('user_id', $student->id)
+        $exists = Application::where('user_id', $user->id)
             ->where('internship_id', $internship->id)
             ->exists();
 
         if ($exists) {
-            return redirect()->route('home', ['tab' => 'jobs'])
-                ->with('info', 'Kamu sudah melamar pada posisi ini sebelumnya.');
+            return back()->with('info', 'Kamu sudah pernah melamar lowongan ini.');
         }
 
         Application::create([
-            'internship_id'   => $internship->id,
-            'user_id'         => $student->id,
-            'cover_letter'    => $request->cover_letter,
-            'status'          => 'pending',
-            'recruiter_notes' => 'Lamaran berhasil diterima sistem. Menunggu review HRD.',
+            'user_id' => $user->id,
+            'internship_id' => $internship->id,
+            'cover_letter' => $request->cover_letter,
+            'status' => 'pending',
+            'recruiter_notes' => 'Lamaran baru diterima, menunggu review HRD.',
         ]);
 
-        return redirect()->route('home', ['tab' => 'candidate'])
-            ->with('success', "Lamaran untuk {$internship->title} berhasil dikirim!");
+        return back()->with('success', 'Lamaran berhasil dikirim!');
     }
 
-    // Mahasiswa: Simpan / Hapus Bookmark Lowongan
     public function toggleSaveJob(Internship $internship)
     {
-        $student = Auth::check() && Auth::user()->role === 'candidate'
-            ? Auth::user()
-            : User::where('email', 'mahasiswa@magang.id')->first();
+        $user = Auth::user();
+        if (!$user || $user->role !== 'candidate') {
+            return redirect()->route('login');
+        }
 
-        $saved = SavedJob::where('user_id', $student->id)
+        $saved = SavedJob::where('user_id', $user->id)
             ->where('internship_id', $internship->id)
             ->first();
 
         if ($saved) {
             $saved->delete();
-            $msg = 'Lowongan dihapus dari daftar tersimpan.';
-        } else {
-            SavedJob::create([
-                'user_id'       => $student->id,
-                'internship_id' => $internship->id,
-            ]);
-            $msg = 'Lowongan berhasil disimpan ke dashboard mahasiswa!';
+            return back()->with('info', 'Lowongan dihapus dari daftar tersimpan.');
         }
 
-        return redirect()->route('home', ['tab' => 'jobs'])->with('success', $msg);
-    }
-
-    // Mahasiswa: Update Profil & Upload CV PDF
-    public function updateCandidateProfile(Request $request)
-    {
-        $request->validate([
-            'name'          => 'required|string|max:255',
-            'university'    => 'required|string|max:255',
-            'major'         => 'required|string|max:255',
-            'semester'      => 'required|integer|min:1|max:14',
-            'gpa'           => 'required|string|max:10',
-            'portfolio_url' => 'nullable|url',
-            'cv_file'       => 'nullable|mimes:pdf|max:2048',
+        SavedJob::create([
+            'user_id' => $user->id,
+            'internship_id' => $internship->id,
         ]);
 
-        $student = Auth::check() && Auth::user()->role === 'candidate'
-            ? Auth::user()
-            : User::where('email', 'mahasiswa@magang.id')->first();
+        return back()->with('success', 'Lowongan berhasil disimpan!');
+    }
 
-        $student->update(['name' => $request->name]);
+    public function updateCandidateProfile(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user || $user->role !== 'candidate') {
+            abort(403);
+        }
 
-        $profile = CandidateProfile::firstOrCreate(['user_id' => $student->id]);
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'university' => 'required|string|max:255',
+            'major' => 'required|string|max:255',
+            'semester' => 'nullable|integer|min:1|max:14',
+            'gpa' => 'nullable|string|max:10',
+            'portfolio_url' => 'nullable|url|max:255',
+            'cv_file' => 'nullable|file|mimes:pdf|max:2048',
+        ]);
+
+        $user->update(['name' => $request->name]);
+
+        $profile = CandidateProfile::firstOrCreate(['user_id' => $user->id]);
         $data = $request->only(['university', 'major', 'semester', 'gpa', 'portfolio_url']);
 
         if ($request->hasFile('cv_file')) {
@@ -167,50 +147,44 @@ class MagangController extends Controller
 
         $profile->update($data);
 
-        return redirect()->route('home', ['tab' => 'candidate'])
-            ->with('success', 'Profil akademik & CV mahasiswa berhasil diperbarui!');
+        return redirect()->route('home', ['tab' => 'candidate'])->with('success', 'Profil & CV berhasil diperbarui!');
     }
 
-    // Perusahaan: Buat Lowongan Baru
     public function storeInternship(Request $request)
     {
+        $user = Auth::user();
+        $company = Company::where('user_id', $user->id)->firstOrFail();
+
         $request->validate([
-            'title'        => 'required|string|max:255',
-            'category'     => 'required|string',
-            'work_type'    => 'required|in:WFH,WFO,Hybrid',
-            'city'         => 'required|string|max:100',
-            'allowance'    => 'required|string|max:100',
-            'skills'       => 'required|string',
-            'description'  => 'nullable|string',
-            'requirements' => 'nullable|string',
+            'title' => 'required|string|max:255',
+            'category' => 'required|string|max:100',
+            'work_type' => 'required|string|max:50',
+            'city' => 'required|string|max:100',
+            'allowance' => 'required|string|max:100',
+            'skills' => 'required|string',
+            'description' => 'nullable|string',
         ]);
 
-        $hrUser = Auth::check() && Auth::user()->role === 'company'
-            ? Auth::user()
-            : User::where('email', 'perusahaan@magang.id')->first();
-
-        $skillsArray = array_values(array_filter(array_map('trim', explode(',', $request->skills))));
+        $skillsArray = array_map('trim', explode(',', $request->skills));
 
         Internship::create([
-            'company_id'   => $hrUser->company->id,
-            'title'        => $request->title,
-            'category'     => $request->category,
-            'city'         => $request->city,
-            'work_type'    => $request->work_type,
-            'is_paid'      => true,
-            'allowance'    => $request->allowance,
-            'duration'     => '4 Bulan',
-            'deadline'     => '15 Jan 2027',
-            'skills'       => $skillsArray,
-            'description'  => $request->description ?: 'Lowongan magang resmi yang dipublikasikan melalui Dashboard Perusahaan.',
-            'requirements' => $request->requirements ?: 'Mahasiswa aktif yang antusias belajar dan siap berkolaborasi dalam tim.',
+            'company_id' => $company->id,
+            'title' => $request->title,
+            'category' => $request->category,
+            'work_type' => $request->work_type,
+            'city' => $request->city,
+            'allowance' => $request->allowance,
+            'duration' => '3 - 6 Bulan',
+            'deadline' => now()->addMonth()->format('d M Y'),
+            'is_paid' => true,
+            'skills' => $skillsArray,
+            'description' => $request->description ?? 'Bergabunglah bersama tim profesional kami dalam program magang terstruktur.',
+            'requirements' => 'Mahasiswa aktif minimal semester 5, memiliki semangat belajar tinggi dan portofolio relevan.',
         ]);
 
-        return redirect()->route('home', ['tab' => 'company'])
-            ->with('success', 'Lowongan baru berhasil dipublikasikan ke database!');
+        return redirect()->route('home', ['tab' => 'company'])->with('success', 'Lowongan magang baru berhasil dipublikasikan!');
     }
 
-    // Perusahaan: Ubah Status Pelamar
     public function updateApplicationStatus(Request $request, Application $application)
     {
         $request->validate([
@@ -218,37 +192,37 @@ class MagangController extends Controller
         ]);
 
         $application->update([
-            'status'          => $request->status,
-            'recruiter_notes' => 'Status diperbarui oleh HRD menjadi: ' . strtoupper($request->status) . '.',
+            'status' => $request->status,
+            'recruiter_notes' => 'Status diperbarui oleh rekruter menjadi ' . strtoupper($request->status) . '.',
         ]);
 
-        return redirect()->route('home', ['tab' => 'company'])
-            ->with('success', "Status {$application->user->name} diubah menjadi " . strtoupper($request->status));
+        return redirect()->route('home', ['tab' => 'company'])->with('success', 'Status lamaran kandidat diperbarui!');
     }
 
-    // Admin: Verifikasi Perusahaan
     public function verifyCompany(Request $request, Company $company)
     {
+        if (Auth::user()?->role !== 'admin') {
+            abort(403);
+        }
+
         $request->validate([
             'status' => 'required|in:verified,rejected',
         ]);
 
         $company->update(['status' => $request->status]);
 
-        return redirect()->route('home', ['tab' => 'admin'])
-            ->with('success', "Status verifikasi {$company->name} diperbarui!");
+        return redirect()->route('home', ['tab' => 'admin'])->with('success', 'Status verifikasi perusahaan diperbarui!');
     }
 
-    // Admin: Tambah Kategori Master
     public function storeCategory(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:100|unique:categories,name',
-        ]);
+        if (Auth::user()?->role !== 'admin') {
+            abort(403);
+        }
 
+        $request->validate(['name' => 'required|string|max:100|unique:categories,name']);
         Category::create(['name' => $request->name]);
 
-        return redirect()->route('home', ['tab' => 'admin'])
-            ->with('success', 'Kategori baru berhasil ditambahkan ke master data!');
+        return redirect()->route('home', ['tab' => 'admin'])->with('success', 'Kategori baru berhasil ditambahkan!');
     }
 }
